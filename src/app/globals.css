@@ -358,6 +358,23 @@ body {
 .spotlight:hover::before {
   opacity: 1;
 }
+/* Footer wordmark: the same spotlight also lights up the letters under the cursor. An accent copy of the
+   word sits on top, visible only inside a circle at the cursor. Mouse and pen only, like the other pointer effects. */
+.wordmark.spotlight::before {
+  /* The wordmark has no border, so fade the glow out towards the top instead of ending it in a hard line. */
+  mask-image: linear-gradient(to bottom, transparent, #000 65%);
+}
+.wordmark-light {
+  pointer-events: none;
+  mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover .wordmark-light {
+    opacity: 1;
+  }
+}
 
 /* Headings whose words rise out of a mask, one after another. */
 .word-mask {

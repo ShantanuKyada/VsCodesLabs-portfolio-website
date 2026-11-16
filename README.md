@@ -160,7 +160,7 @@ reduced-motion visitors.
 | Arrow nudge | Any arrow or chevron icon inside a link or button | CSS in `globals.css` (`@layer base`), so components with their own arrow motion keep it |
 | Words rising out of a mask | Section headings, page titles | `components/ui/split-words.tsx` + `.word` styles |
 | Shimmering accent text | Hero and Hire headlines | `.text-shimmer` |
-| Cursor spotlight | Cards with the `spotlight` class | `components/motion/spotlight-tracker.tsx` |
+| Cursor spotlight | Cards with the `spotlight` class, and the footer wordmark, whose letters light up under the cursor (mouse/pen only) | `components/motion/spotlight-tracker.tsx`; `.wordmark-light` in `globals.css` |
 | Reading-progress bar | Top of every page | `.scroll-progress` (CSS scroll-driven animation) |
 | Fanned project covers | "Why us" tiles | `.fan-card` |
 | Page transitions and morphs | Every navigation; project covers and portraits morph card → page | React `<ViewTransition>` |

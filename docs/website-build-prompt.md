@@ -882,8 +882,8 @@ When `cover.image` is set, show it with `next/image` (fill, object-cover) instea
 - **Interactive process deck**: "How we work" is a stack of physical cards. Clicking, tapping or swiping the
   front card sends it under the deck to the back as the next one comes forward, cycling endlessly (full spec in
   section 6, Home → Process).
-- **Cursor spotlight**: a radial glow follows the mouse across cards with the `.spotlight` class. One passive
-  pointermove listener feeds the position as `--mx/--my`.
+- **Cursor spotlight**: a radial glow follows the mouse across cards with the `.spotlight` class (and the footer
+  wordmark, below). One passive pointermove listener feeds the position as `--mx/--my`.
 - **Reading-progress bar**: a 3px accent gradient fixed at the top, driven by a CSS scroll-driven animation
   (`animation-timeline: scroll()`).
 - **Film grain**: a fixed SVG-noise overlay at 3.5% opacity (6% in dark mode).
@@ -893,7 +893,11 @@ When `cover.image` is set, show it with `next/image` (fill, object-cover) instea
   - `reply`: a chat bubble with bouncing typing dots
   - `services`: a row of service icons
 - **Oversized footer wordmark**: the studio name, sized from its length to span the page, with a fading gradient,
-  rising into view.
+  rising into view. Its wrapper has the same cursor spotlight as the "Why us" tiles (`spotlight wordmark`), with
+  the glow masked to fade out towards the top (no hard edge, since there's no border). A second copy of the word
+  (`.wordmark-light`, absolutely positioned over the first, accent 60% → 0% gradient clipped to the text) shows only
+  inside a 260px radial mask at `--mx/--my`, so the letters under the cursor light up. It fades in over 0.35s on
+  hover, for mouse and pen only (`(hover: hover) and (pointer: fine)`).
 - **Page transitions** with React `<ViewTransition>`:
   - `default="page"` around `<main>`, for a fade-and-lift.
   - Shared-element morphs (`share="morph" default="none"`) from a project card's cover to the case-study cover,
@@ -1154,7 +1158,7 @@ portfolio/
 - [ ] Clicking a project card morphs its cover into the case study, and clicking a founder card morphs the
       portrait into the profile. The dev console stays free of errors and hydration warnings.
 - [ ] The footer wordmark spans the page without overflowing, the progress bar tracks the scroll, and the
-      spotlight follows the cursor on cards.
+      spotlight follows the cursor on cards and lights up the footer wordmark's letters.
 - [ ] On desktop, scrolling the services wheel advances one service at a time, and clicking a name jumps to it.
       Phones, reduced motion and no-JS show the card grid instead.
 - [ ] Clicking or tapping the front process card sends it to the back of the deck and brings the next one

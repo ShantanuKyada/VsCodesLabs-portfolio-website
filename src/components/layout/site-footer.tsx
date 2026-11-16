@@ -73,17 +73,21 @@ export function SiteFooter() {
         </p>
       </Container>
 
-      {/* Oversized wordmark that rises into view at the very bottom. */}
-      <div aria-hidden="true" className="overflow-hidden">
+      {/* Oversized wordmark that rises into view at the very bottom. Like the "Why us" tiles, a soft spotlight
+          follows the cursor across it, and lights up the letters underneath (`.wordmark-light` in globals.css). */}
+      <div aria-hidden="true" className="spotlight wordmark overflow-hidden">
         <Reveal
           variant="fade"
           // It's the last thing on the page, so on phones it never passes the default trigger line.
           margin="0px"
-          className="-mb-[0.18em] text-center leading-none font-semibold tracking-tighter whitespace-nowrap select-none"
+          className="relative -mb-[0.18em] text-center leading-none font-semibold tracking-tighter whitespace-nowrap select-none"
           // Sized from the name's length so it always spans the page without overflowing.
           style={{ fontSize: `${Math.min(18, 92 / (0.56 * site.name.length))}vw` }}
         >
           <span className="bg-linear-to-b from-ink/15 to-ink/0 bg-clip-text text-transparent">{site.name}</span>
+          <span className="wordmark-light absolute inset-0 bg-linear-to-b from-accent/60 to-accent/0 bg-clip-text text-transparent">
+            {site.name}
+          </span>
         </Reveal>
       </div>
     </footer>
