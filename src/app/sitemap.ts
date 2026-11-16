@@ -28,5 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...caseStudies, ...profiles, ...hirePages];
+  const legal = [{ url: `${site.url}/privacy`, changeFrequency: "yearly" as const, priority: 0.3 }];
+
+  return [...pages, ...caseStudies, ...profiles, ...hirePages, ...legal];
 }

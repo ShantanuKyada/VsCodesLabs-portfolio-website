@@ -65,7 +65,12 @@ export function SiteFooter() {
         <p>
           © <CopyrightYear /> {site.name}. All rights reserved.
         </p>
-        <p>Designed, built and maintained in-house.</p>
+        <p className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/privacy" className="link-fx hover:text-ink">
+            Privacy policy
+          </Link>
+          <span>Designed, built and maintained in-house.</span>
+        </p>
       </Container>
 
       {/* Oversized wordmark that rises into view at the very bottom. */}

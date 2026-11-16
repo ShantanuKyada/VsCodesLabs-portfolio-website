@@ -175,3 +175,16 @@ export type Faq = {
   question: string;
   answer: string;
 };
+
+/** One section of the privacy policy (/privacy). The studio email inside the text is turned into a link. */
+export type PolicySection = {
+  /** Anchor id, e.g. "your-rights" → /privacy#your-rights */
+  id: string;
+  title: string;
+  /** Paragraphs before the list. */
+  body?: string[];
+  /** Bullet points. */
+  items?: string[];
+  /** Paragraphs after the list. */
+  after?: string[];
+};

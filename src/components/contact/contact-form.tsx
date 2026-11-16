@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useId } from "react";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { sendContactMessage, type ContactField, type ContactState } from "@/app/contact/actions";
 import { site } from "@/data/site";
@@ -161,9 +162,19 @@ export function ContactForm({
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p aria-live="polite" className={cn("text-sm", state.status === "error" ? "text-red-600" : "text-muted")}>
-          {state.status === "error" ? state.message : "We only use your details to reply to you."}
-        </p>
+        <div className="space-y-1 text-sm">
+          {/* Always rendered, so screen readers announce errors as they appear. */}
+          <p aria-live="polite" className="text-red-600">
+            {state.status === "error" && state.message}
+          </p>
+          <p className="text-muted">
+            We only use your details to reply to you. See our{" "}
+            <Link href="/privacy" className="link-fx font-medium text-ink">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </div>
         <button type="submit" disabled={pending} className={buttonClasses("primary", "shrink-0 px-6 py-3")}>
           {pending ? "Sending…" : "Send message"}
           {!pending && <ArrowRight className="size-4" aria-hidden="true" />}

@@ -114,10 +114,18 @@ Project-specific questions:
 
 ## 7. Legal
 
-- [ ] 🟡 **Privacy policy page.** The contact form collects names, emails and phone numbers, so you need one,
-  especially under India's DPDP Act and for any EU/UK clients. Can be added as `/privacy`.
+- [x] **Privacy policy page** at `/privacy`, written for India's DPDP Act with a GDPR note, linked from the footer
+  and every contact form. → `src/data/privacy.ts`
+  - [ ] 🔴 **Retention period**: the policy says enquiries that don't lead to work are deleted within 12 months.
+    Confirm or change it
+  - [ ] 🟡 **Name your providers** in "Who we share it with" once chosen (hosting, e.g. Vercel; email, e.g.
+    Google Workspace or Zoho)
+  - [ ] 🟡 **Check the commitments are true for you**: only the two partners read enquiries, no selling or
+    marketing use, no cookies or analytics (update the policy if you add analytics)
+  - [ ] 🟡 **Have it reviewed** by a lawyer or compliance adviser before launch
+  - [ ] ⚪ Registered business name and address, if you have them
 - [ ] ⚪ **Terms of service / engagement terms**, if you want them public
-- [ ] ⚪ **Registered business details** (GSTIN, legal entity name) for the footer, if applicable
+- [ ] ⚪ **Registered business details** (GSTIN, legal entity name) for the footer and the privacy policy, if applicable
 
 ---
 

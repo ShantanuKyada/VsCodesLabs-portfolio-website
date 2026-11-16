@@ -247,6 +247,7 @@ type Stat = {
 type ProcessStep = { title: string; description: string; icon: IconName };
 type TechGroup = { label: string; items: string[] };
 type Faq = { question: string; answer: string };
+type PolicySection = { id: string; title: string; body?: string[]; items?: string[]; after?: string[] };
 ```
 
 Data files:
@@ -260,6 +261,7 @@ Data files:
 | `src/data/testimonials.ts` | `testimonials[]` (empty by default), `testimonialsFor(projectSlug)` |
 | `src/data/company.ts` | `stats`, `marquee`, `highlights`, `process`, `techStack`, `values`, `faqs` |
 | `src/data/hire.ts` | `engagementModels` (title, bestFor, points[]), `nextSteps` (title, description) |
+| `src/data/privacy.ts` | `privacy`: `updated` (`{ iso, label }`), `intro`, `summary[]` and `sections[]` (`PolicySection`: `id`, `title`, `body?`, `items?`, `after?`) for `/privacy` |
 
 ## 5. Site map
 
@@ -274,6 +276,7 @@ Data files:
 | `/hire` | Full Hire page for the studio |
 | `/hire/[slug]` | Hire page addressed to one partner (`generateStaticParams`) |
 | `/contact` | Contact details and the enquiry form |
+| `/privacy` | Privacy policy (India's DPDP Act, plus a GDPR note), linked from the footer and the contact form |
 | `not-found` | Friendly 404 |
 | `/sitemap.xml`, `/robots.txt` | Generated from the data files |
 | `opengraph-image` | Generated 1200×630 link-preview image |
@@ -294,7 +297,8 @@ Data files:
   - Every "Start a project" button on the site (hero and CTA band) also links to `/hire`.
 - **Footer** with four columns: logo + description · Services (links to `/services#<id>`) · Studio (nav links) ·
   Contact (email, phone if set, location, socials if set). A bottom row reads "© {year} {studio}. All rights reserved."
-  on the left and "Designed, built and maintained in-house." on the right. Below that, an **oversized wordmark**
+  on the left and, on the right, a "Privacy policy" link (→ `/privacy`, `link-fx`) followed by "Designed, built and
+  maintained in-house." Below that, an **oversized wordmark**
   of the studio name fades into view, partly cut off by the bottom edge (section 8).
 - **Floating WhatsApp button** (section 11).
 - **Global effects**, mounted once in the root layout:
@@ -600,6 +604,26 @@ with params read inside `<Suspense>`) addresses one partner. Buttons:
   us", if set) and Location, followed by social links if set.
 - Right column: the contact form (section 10), including a "Who would you like to work with?" select
   (Either of us / each partner).
+
+### Privacy policy `/privacy`
+
+- Content lives in `src/data/privacy.ts` and describes only what the site really does: the forms email enquiries
+  through Resend (no database), the site sets no cookies and has no analytics, and the theme choice stays in the
+  visitor's local storage. Partner names and the studio email come from `team.ts` and `site.ts`.
+- `PageHeader`: eyebrow "Legal", H1 "Privacy policy", description "How {studio} collects, uses and protects the
+  personal data you share with us, in plain language.", then "Last updated {date}" in small mono caps (a `<time>`
+  with the ISO date; a fixed date from the data file, never `new Date()`).
+- Desktop: a 13rem left column with a sticky (`top-24`) "On this page" list of anchor links to every section; hidden
+  on smaller screens. Right column (max-w-3xl): a dev-only `DevNote` listing what to confirm, an "In short" card
+  (four check-mark points), then each section as `<section id>` with a top border, an H2, paragraphs and accent-dot
+  bullet lists. The studio email inside the text becomes a `mailto` link (`link-fx`, ink, medium weight).
+- Sections: Who we are (data fiduciary under the DPDP Act) · What we collect · What we don't collect · How we use it
+  (voluntarily provided, used only for the stated purposes) · Who we share it with (Resend, hosting provider, email
+  provider; transfers outside India; WhatsApp) · How long we keep it (12 months for enquiries that don't lead to
+  work, marked TODO to confirm) · How we protect it (incl. breach notification) · Your rights (summary/access,
+  correction, erasure, withdrawing consent, nomination, grievance redressal, complaint to the Data Protection Board
+  of India) · Children (under 18) · Visitors outside India (GDPR) · Changes to this policy · Contact us.
+- No scroll reveals on this page: it's long-form reading.
 
 ### 404
 
@@ -1004,8 +1028,8 @@ src/app/hire/page.tsx, src/app/hire/[slug]/page.tsx, src/app/team/[slug]/page.ts
   filled, return success without sending.
 - Trim every value and cap its length (name 100, email 200, message 5000).
 - On validation errors: show per-field messages under the inputs (`aria-invalid`, `aria-describedby`), show "Please
-  fix the highlighted fields." in an `aria-live` region, and **keep what the visitor typed** (return the values
-  and use them as `defaultValue`).
+  fix the highlighted fields." in a red `aria-live` paragraph that is always rendered (empty until there's an error),
+  and **keep what the visitor typed** (return the values and use them as `defaultValue`).
 - Sending: POST to `https://api.resend.com/emails` with `from` = `CONTACT_FROM_EMAIL`, `to` =
   `CONTACT_TO_EMAIL` (comma-separated list allowed), `reply_to` = the visitor's email, subject "New enquiry from {name}
   ({company})" and a plain-text body listing every filled field followed by the message.
@@ -1015,7 +1039,8 @@ src/app/hire/page.tsx, src/app/hire/[slug]/page.tsx, src/app/team/[slug]/page.ts
   us at {email}."
 - Success state: replace the form with a card showing a check icon, "Message sent" and the success text.
 - The submit button reads "Send message →" and changes to "Sending…" (disabled) while pending.
-- The footer note under the form reads: "We only use your details to reply to you."
+- The footer note under the form (below the error line, always visible) reads: "We only use your details to reply to
+  you. See our privacy policy." with "privacy policy" linking to `/privacy`.
 
 ## 11. Floating WhatsApp button
 
@@ -1036,7 +1061,9 @@ src/app/hire/page.tsx, src/app/hire/[slug]/page.tsx, src/app/team/[slug]/page.ts
 - Per-page titles: Services, Work, About, Contact, "Hire us", "Hire {name}", "{name} — {role}" for profiles, and
   "{name} — {category}" for case studies.
 - `sitemap.ts`: `/`, `/services`, `/projects`, `/about`, `/hire` and `/contact`, plus every `/projects/<slug>`,
-  `/team/<slug>` and `/hire/<slug>`. Don't use `new Date()` (it breaks static prerendering).
+  `/team/<slug>` and `/hire/<slug>`, and `/privacy` (yearly, priority 0.3). Don't use `new Date()` (it breaks static
+  prerendering).
+- Per-page title for the policy: "Privacy policy".
 - `robots.ts`: allow everything, and point to the sitemap.
 - `opengraph-image.tsx` (`next/og`, 1200×630): a dark ink background, the monogram in an accent square, the studio name,
   the hero headline in large type, and the first four service titles as outlined pills.
@@ -1098,7 +1125,8 @@ portfolio/
 - The "other work" list, the real tech stack, the "Why us" numbers, the Hire-page terms (engagement models and
   next steps) and the FAQ policies.
 - Accounts: GitHub, Vercel, Resend, DNS, Search Console, analytics.
-- Legal: a privacy policy (India DPDP Act) and optional terms.
+- Legal: confirm the privacy policy's retention period, name the hosting and email providers, add registered
+  business details if any, and have the policy reviewed. Optional terms of service.
 
 ## 15. Acceptance criteria
 

@@ -66,7 +66,8 @@ portfolio/
     │   ├── services.ts         ← services and deliverables
     │   ├── team.ts             ← partner profiles
     │   ├── testimonials.ts     ← client quotes (empty until you add some)
-    │   └── company.ts          ← highlights, process, tech stack, values, FAQ
+    │   ├── company.ts          ← highlights, process, tech stack, values, FAQ
+    │   └── privacy.ts          ← the privacy policy text shown at /privacy
     ├── types/content.ts        ← shape of the content above
     ├── app/                    ← pages (one folder = one URL)
     │   ├── layout.tsx          ← header, footer, fonts, default SEO
@@ -77,6 +78,7 @@ portfolio/
     │   ├── hire/               ← Hire pages: /hire (studio) and /hire/[slug] (one partner)
     │   ├── about/              ← /about
     │   ├── contact/            ← /contact (+ actions.ts: form handler)
+    │   ├── privacy/            ← /privacy (privacy policy, linked from the footer and the form)
     │   ├── not-found.tsx       ← 404 page
     │   ├── sitemap.ts          ← /sitemap.xml
     │   ├── robots.ts           ← /robots.txt
@@ -112,6 +114,7 @@ You should rarely need to touch components. Edit the files in `src/data/`:
 | Animated numbers in "Why clients work with us" | `stats` in `src/data/company.ts` |
 | Scrolling words under the hero | `marquee` in `src/data/company.ts` |
 | Tech stack, process, FAQ, values | `src/data/company.ts` |
+| Privacy policy text and its "Last updated" date | `src/data/privacy.ts` |
 | Colours (light & dark) | CSS variables at the top of `src/app/globals.css` |
 | Home page headline | `src/components/sections/hero.tsx` |
 
@@ -263,6 +266,16 @@ and sends the enquiry to you through Resend.
 
 If the variables are missing in production, the form shows an error with your email address instead of
 silently dropping the message.
+
+## Privacy policy
+
+`/privacy` explains, in plain language and in line with India's DPDP Act (with a short GDPR note for EU/UK
+clients), what the site collects and why. It's linked from the footer and from the note under every contact form.
+The text lives in `src/data/privacy.ts` and describes what the site actually does today: enquiries are emailed
+through Resend and not stored in a database, there are no cookies or analytics, and the theme choice stays in the
+visitor's browser. **If you add analytics, a booking widget or anything else that collects data, update the policy
+and its `updated` date.** Before launch, confirm the retention period, name your hosting and email providers, and
+have it reviewed (see `CONTENT_CHECKLIST.md`).
 
 ## Deploying
 
