@@ -1,0 +1,711 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Change colours here and the whole site follows.
+ *
+ * Theme: follows the visitor's device by default. The toggle in the header
+ * sets <html data-theme="light|dark">, which wins over the device setting and
+ * is remembered in localStorage (applied before paint by the script in layout.tsx).
+ */
+:root {
+  --canvas: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #eeece6;
+  --ink: #111318;
+  --muted: #5c616e;
+  --line: #e2e0d8;
+  --accent: #2f54eb;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6ebff;
+  --glow: rgba(47, 84, 235, 0.12);
+  /* Career timeline categories */
+  --kind-education: #d98a1c;
+  --kind-work: #2f54eb;
+  --kind-freelance: #11957e;
+  --kind-founder: #7c5cf0;
+  --kind-milestone: #e5533d;
+  --kind-certification: #c93d86;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0b0c0f;
+    --surface: #131519;
+    --surface-2: #1b1e23;
+    --ink: #ecebe6;
+    --muted: #9ba0ab;
+    --line: #262930;
+    --accent: #8197ff;
+    --accent-ink: #0b0c0f;
+    --accent-soft: #1a2147;
+    --glow: rgba(129, 151, 255, 0.14);
+    --kind-education: #f6b35c;
+    --kind-work: #8197ff;
+    --kind-freelance: #3cc6b0;
+    --kind-founder: #a891ff;
+    --kind-milestone: #ff8a78;
+    --kind-certification: #f07ab8;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --canvas: #0b0c0f;
+  --surface: #131519;
+  --surface-2: #1b1e23;
+  --ink: #ecebe6;
+  --muted: #9ba0ab;
+  --line: #262930;
+  --accent: #8197ff;
+  --accent-ink: #0b0c0f;
+  --accent-soft: #1a2147;
+  --glow: rgba(129, 151, 255, 0.14);
+  --kind-education: #f6b35c;
+  --kind-work: #8197ff;
+  --kind-freelance: #3cc6b0;
+  --kind-founder: #a891ff;
+  --kind-milestone: #ff8a78;
+  --kind-certification: #f07ab8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchor targets (#team, #brief, /services#ecommerce…) land below the sticky header.
+     Lenis respects this too, so jumps match with and without smooth scrolling. */
+  scroll-padding-top: 5rem;
+}
+/* Lenis drives scrolling itself; native smooth scrolling would fight it. */
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+ * Motion
+ * Everything here is switched off for visitors who ask their device
+ * for reduced motion.
+ * ---------------------------------------------------------------- */
+
+@theme {
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-menu: menu 0.22s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(-80px, 50px) scale(1.2);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes menu {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/*
+ * Scroll reveal, driven by <Reveal> (src/components/motion/reveal.tsx), which
+ * renders data-reveal and adds data-revealed once it scrolls into view.
+ * The <html data-motion="on"> flag is set by an inline script in layout.tsx
+ * only when JavaScript runs and the visitor allows motion, so content is
+ * never hidden without it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] [data-reveal] {
+    transition-property: opacity, transform, translate, scale, color, background-color, border-color;
+    transition-duration: 0.9s;
+    transition-timing-function: var(--ease-out-soft);
+    transition-delay: var(--delay, 0ms);
+  }
+  [data-motion="on"] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  [data-motion="on"] [data-reveal="fade"]:not([data-revealed]) {
+    transform: none;
+  }
+  [data-motion="on"] [data-reveal="scale"]:not([data-revealed]) {
+    transform: scale(0.96);
+  }
+  [data-motion="on"] [data-reveal="left"]:not([data-revealed]) {
+    transform: translateX(-40px);
+  }
+  [data-motion="on"] [data-reveal="right"]:not([data-revealed]) {
+    transform: translateX(40px);
+  }
+
+  /* Markers that pop in (with a little overshoot) when their parent is revealed. */
+  [data-motion="on"] [data-reveal] [data-pop] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--delay, 0ms) + 350ms);
+  }
+  [data-motion="on"] [data-reveal]:not([data-revealed]) [data-pop] {
+    transform: scale(0);
+  }
+
+  /* Photos that drop gently into place when their parent is revealed (stagger with --settle-delay). */
+  [data-motion="on"] [data-reveal] [data-settle] {
+    transition:
+      transform 0.75s var(--ease-out-soft) calc(var(--delay, 0ms) + var(--settle-delay, 0ms) + 100ms),
+      opacity 0.5s ease calc(var(--delay, 0ms) + var(--settle-delay, 0ms) + 100ms);
+  }
+  [data-motion="on"] [data-reveal]:not([data-revealed]) [data-settle] {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+
+  /* Lines that draw themselves left to right when their parent is revealed. */
+  [data-motion="on"] [data-reveal] [data-draw] {
+    transform-origin: left;
+    transition: transform 1.2s var(--ease-out-soft) var(--delay, 0ms);
+  }
+  [data-motion="on"] [data-reveal]:not([data-revealed]) [data-draw] {
+    transform: scaleX(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Theme toggle: sun ↔ moon morph and the circular theme reveal
+ * ---------------------------------------------------------------- */
+
+.theme-toggle__core,
+.theme-toggle__cut,
+.theme-toggle__rays {
+  transition:
+    r 0.5s var(--ease-out-soft),
+    cx 0.5s var(--ease-out-soft),
+    cy 0.5s var(--ease-out-soft),
+    transform 0.5s var(--ease-out-soft),
+    opacity 0.3s;
+  transform-origin: 12px 12px;
+}
+.theme-toggle__label-dark {
+  display: none;
+}
+
+/* Dark state (set explicitly, or by the device when nothing is set). */
+:root[data-theme="dark"] .theme-toggle__core {
+  r: 9px;
+}
+:root[data-theme="dark"] .theme-toggle__cut {
+  cx: 17px;
+  cy: 7px;
+}
+:root[data-theme="dark"] .theme-toggle__rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+:root[data-theme="dark"] .theme-toggle__label-light {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle__label-dark {
+  display: inline;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__core {
+    r: 9px;
+  }
+  :root:not([data-theme="light"]) .theme-toggle__cut {
+    cx: 17px;
+    cy: 7px;
+  }
+  :root:not([data-theme="light"]) .theme-toggle__rays {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  :root:not([data-theme="light"]) .theme-toggle__label-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-toggle__label-dark {
+    display: inline;
+  }
+}
+.theme-toggle:hover .theme-toggle__rays {
+  transform: rotate(45deg);
+}
+
+/* The new theme grows out of the toggle as a circle. */
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: theme-reveal 0.75s var(--ease-out-soft);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Creative details
+ * ---------------------------------------------------------------- */
+
+/* Reading-progress bar at the very top. Pure CSS (scroll-driven animation); hidden where unsupported. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 3px;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--accent), var(--kind-founder), var(--kind-milestone));
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Spotlight: a soft glow that follows the cursor over cards (position set by <SpotlightTracker>). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Headings whose words rise out of a mask, one after another. */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* On scroll: inside a <Reveal> */
+  [data-motion="on"] [data-reveal] .word {
+    transition: transform 0.9s var(--ease-out-soft) calc(var(--delay, 0ms) + var(--i, 0) * 45ms);
+  }
+  [data-motion="on"] [data-reveal]:not([data-revealed]) .word {
+    transform: translateY(110%);
+  }
+  /* On load: page titles */
+  .words-on-load .word {
+    animation: word-up 0.9s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 55ms + 80ms);
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Slowly shimmering accent text. */
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--accent) 30%,
+    color-mix(in srgb, var(--accent) 45%, var(--kind-founder)) 45%,
+    color-mix(in srgb, var(--accent) 30%, white) 50%,
+    color-mix(in srgb, var(--accent) 45%, var(--kind-milestone)) 55%,
+    var(--accent) 70%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .text-shimmer {
+    animation: shimmer 7s ease-in-out infinite;
+  }
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* Very subtle film grain over the whole page for depth. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::after {
+  opacity: 0.06;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after {
+    opacity: 0.06;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Page transitions (React <ViewTransition>)
+ * ---------------------------------------------------------------- */
+
+/* Clicks pass through while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+/* Page content: quick fade with a small lift. */
+::view-transition-old(.page) {
+  animation: 180ms ease-in both vt-fade-out;
+}
+::view-transition-new(.page) {
+  animation: 380ms var(--ease-out-soft) 80ms both vt-fade-in;
+}
+/* Project covers and portraits morph from the card into the detail page. */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* "Why us": project covers fanned out like cards; they spread further on hover. */
+.fan-card {
+  transform: translateX(calc(-50% + var(--x))) rotate(var(--r));
+  transform-origin: bottom center;
+  transition: transform 0.7s var(--ease-out-soft);
+}
+.group:hover .fan-card {
+  transform: translateX(calc(-50% + var(--x2))) rotate(calc(var(--r) * 1.5));
+}
+
+/* Services: the pinned wheel replaces the card grid only on large screens,
+   with motion allowed and JavaScript running (data-motion="on"). */
+.services-wheel {
+  display: none;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] .services-wheel {
+    display: block;
+  }
+  [data-motion="on"] .services-cards {
+    display: none;
+  }
+}
+
+/* "How we work" card deck (components/sections/process-stack.tsx) */
+.process-card[data-front="true"] {
+  cursor: pointer;
+}
+.process-card__body {
+  box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.35);
+  transition:
+    translate 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
+}
+.process-card[data-front="true"] .process-card__cue {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--canvas);
+}
+@media (hover: hover) and (pointer: fine) {
+  .process-card[data-front="true"]:hover .process-card__body {
+    translate: 0 -6px;
+    box-shadow: 0 36px 64px -28px rgb(0 0 0 / 0.42);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .process-card[data-front="true"] .process-card__cue {
+    animation: cue-nudge 1.8s ease-in-out infinite;
+  }
+}
+@keyframes cue-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Pointer effects (mouse and pen only; see <PointerEffects>)
+ * Kept deliberately small: thin lines, short distances, soft easing.
+ * ---------------------------------------------------------------- */
+
+/* Click ripple: a soft bloom, a crisp ring and a fainter, wider echo.
+   Each part grows with a fast ease-out but fades with an ease-in, so it stays visible while it spreads. */
+.click-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+  /* Its own layer in view transitions, so a ripple keeps playing while the page or theme changes. */
+  view-transition-name: click-layer;
+}
+::view-transition-group(click-layer),
+::view-transition-new(click-layer) {
+  animation: none;
+}
+::view-transition-old(click-layer) {
+  display: none;
+}
+.click-ripple {
+  --ripple: color-mix(in srgb, var(--accent) 70%, transparent);
+  position: absolute;
+}
+.click-ripple[data-strong] {
+  --ripple: var(--accent);
+}
+.click-ripple i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  translate: -50% -50%;
+  scale: 0;
+  animation:
+    ripple-grow var(--grow) cubic-bezier(0.16, 1, 0.3, 1) var(--wait, 0ms) forwards,
+    ripple-fade var(--grow) var(--fade-ease, cubic-bezier(0.5, 0, 0.75, 0)) var(--wait, 0ms) forwards;
+}
+/* Bloom: a soft light behind the ring that fades quickly. */
+.click-ripple i:nth-child(1) {
+  --grow: 520ms;
+  --from: 0.2;
+  --to: 0.95;
+  --start: 1;
+  --fade-ease: ease-out;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ripple) 30%, transparent), transparent 70%);
+}
+/* Ring */
+.click-ripple i:nth-child(2) {
+  --grow: 700ms;
+  --from: 0.1;
+  --to: 1;
+  --start: 1;
+  border: 1.5px solid var(--ripple);
+}
+/* Echo: thinner and wider, a beat later. */
+.click-ripple i:nth-child(3) {
+  --grow: 900ms;
+  --wait: 90ms;
+  --from: 0.1;
+  --to: 1.55;
+  --start: 0.55;
+  border: 1px solid var(--ripple);
+}
+@keyframes ripple-grow {
+  from {
+    scale: var(--from);
+  }
+  to {
+    scale: var(--to);
+  }
+}
+@keyframes ripple-fade {
+  from {
+    opacity: var(--start);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Magnetic buttons: lean toward the cursor (offset set by <PointerEffects>) and press in when clicked.
+   This transition list replaces Tailwind's transition utilities on these elements, so colours are included. */
+.magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
+    transform 0.5s var(--ease-out-soft),
+    scale 0.2s var(--ease-out-soft),
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s;
+}
+.magnetic:active {
+  scale: 0.96;
+}
+@media (prefers-reduced-motion: reduce) {
+  .magnetic {
+    transform: none;
+  }
+  .magnetic:active {
+    scale: none;
+  }
+}
+
+/* Text links: an underline that draws in from the left on hover and slips out to the right.
+   `link-fx-group` draws when the surrounding `.group` is hovered instead. The current page stays underlined. */
+.link-fx {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 0.45s var(--ease-out-soft),
+    color 0.2s;
+}
+.link-fx:hover,
+.link-fx:focus-visible,
+.group:hover .link-fx-group,
+.link-fx[aria-current="page"] {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-fx {
+    transition: color 0.2s;
+  }
+}
+
+/* Arrows in links and buttons nudge the way they point. Lower priority than Tailwind utilities,
+   so components that already move their arrow keep their own motion. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a, button)
+      :is(
+        .lucide-arrow-right,
+        .lucide-arrow-left,
+        .lucide-arrow-up-right,
+        .lucide-chevron-right,
+        .lucide-chevron-left
+      ) {
+      transition: translate 0.35s var(--ease-out-soft);
+    }
+    :is(a, button):hover :is(.lucide-arrow-right, .lucide-chevron-right) {
+      translate: 3px 0;
+    }
+    :is(a, button):hover :is(.lucide-arrow-left, .lucide-chevron-left) {
+      translate: -3px 0;
+    }
+    :is(a, button):hover .lucide-arrow-up-right {
+      translate: 2px -2px;
+    }
+  }
+}
