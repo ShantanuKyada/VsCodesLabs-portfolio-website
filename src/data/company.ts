@@ -28,7 +28,7 @@ export const highlights = [
   { title: "End to end", description: "Planning, design, build, hosting and launch, handled by one team." },
   { title: "Live in production", description: "Every case study here is a real product in use today." },
   { title: "Here after launch", description: "We maintain what we build, and take over existing projects." },
-  { title: "Direct access", description: "You talk to the two people who write the code." },
+  { title: "Direct access", description: "You talk to the two partners running your project, not an account manager." },
 ];
 
 export const process: ProcessStep[] = [

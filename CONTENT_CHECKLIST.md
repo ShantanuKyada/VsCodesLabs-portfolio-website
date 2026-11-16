@@ -35,12 +35,13 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
   - [x] Shantanu: the beach photo (also cropped to a round avatar)
   - [ ] 🔴 Vedant: still shows his initials. Something with a similar outdoor, natural-light feel will sit best
     next to Shantanu's
-- [ ] 🔴 **Title / role**, e.g. "Co-founder · Product", "Co-founder · Delivery & Data"
-- [ ] 🔴 **Headline**: one line on what you're known for. The current placeholders call you both "full-stack
-  engineers", which doesn't match a product-management (Shantanu) and data-analysis → project-lead (Vedant) path,
-  so please replace them
-- [ ] 🔴 **Short bio**, 1–2 sentences, for the cards
-- [ ] 🔴 **Your story**, 2–3 short paragraphs in first person, for the profile page
+- [ ] 🔴 **Title / role**: currently "Co-founder · Product" (Shantanu) and "Co-founder · Delivery & Data" (Vedant).
+  Confirm or change
+- [ ] 🔴 **Headline, short bio and your story** (2–3 short first-person paragraphs). The old "full-stack engineer"
+  placeholders are gone; what's there now are neutral drafts written only from your real roles (product management
+  for Shantanu, data analysis → project lead for Vedant). Replace them with your own words, or approve them
+- [ ] 🟡 **Focus areas** (three tags under your name): currently "Product management · Scope & planning · Client
+  delivery" and "Project leadership · Data analysis · Delivery". Confirm or change
 - [ ] 🔴 **Technologies** you use most (the "Technologies" group is empty right now)
 - [x] **Career history**: both partners' real roles, graduation and projects are in, plotted on each profile and
   in the About page's "Our journey" chart. → `career` in `src/data/team.ts`

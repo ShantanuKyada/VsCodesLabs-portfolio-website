@@ -76,7 +76,7 @@ export type TeamMember = {
   slug: string;
   name: string;
   role: string;
-  /** One line under the name, e.g. "Full-stack engineer focused on e-commerce and SaaS". */
+  /** One line under the name, e.g. "Project lead with a background in data analysis". */
   headline: string;
   /** 1–2 sentences for cards. */
   bio: string;

@@ -54,17 +54,18 @@ socials:
 partners:
   - slug: "shantanu-kyada"
     name: "Shantanu Kyada"
-    role: "Co-founder"
-    headline: "Full-stack engineer focused on architecture and delivery."
-    bio: "Works across the stack, from planning and architecture to shipping and maintaining production systems for clients."
+    # role, headline, bio and about are neutral drafts based only on the real roles; replace with the partner's own words
+    role: "Co-founder · Product"
+    headline: "Product manager focused on turning business needs into clear, buildable plans."
+    bio: "Works on the product side of every project: understanding how the client's business runs, shaping the scope and keeping the build on track from first call to launch."
     about:           # 2–3 short first-person paragraphs for the profile page
-      - "I'm involved in our projects from the first call: understanding how the business works, shaping the scope, and planning how the system should be built so it holds up as the client grows."
-      - "After launch I stay on the product, keeping it fast, secure and up to date, and adding the features the client needs next."
+      - "I work in product management, currently as a Product Manager at GNWebSoft. On our projects I'm involved from the first call: understanding how the client's business works, shaping the scope and turning it into a clear plan the build can follow."
+      - "Once a product is live I stay close to it, looking at how people use it and planning the features the client needs next."
     photo: "/images/team/shantanu.jpg"          # 4:5 portrait, 1024×1280, face in the upper third (supplied separately)
     avatar: "/images/team/shantanu-avatar.jpg"  # square head-and-shoulders crop, 256×256, for small round avatars
     location: "India"
     experience_years:   # e.g. 5
-    focus: ["Full-stack development", "Architecture", "Client delivery"]
+    focus: ["Product management", "Scope & planning", "Client delivery"]
     domains: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"]
     technologies: []  # e.g. ["React", "Node.js", "PostgreSQL", "AWS"]
     # Career history: plotted as a chart + timeline. Dates "YYYY" or "YYYY-MM"; no end = ongoing.
@@ -87,17 +88,17 @@ partners:
     github: ""
   - slug: "vedant-chauhan"
     name: "Vedant Chauhan"
-    role: "Co-founder"
-    headline: "Full-stack engineer focused on product, UI and integrations."
-    bio: "Works across the stack, from product design and front-end builds to integrations and keeping live products running smoothly."
+    role: "Co-founder · Delivery & Data"
+    headline: "Project lead with a background in data analysis."
+    bio: "Leads projects from kick-off to launch, bringing a data analyst's eye to how products are planned and improved."
     about:
-      - "I care about how the software feels to the people who use it every day, whether that's a shopper checking out, a business owner managing bookings or a factory team logging stock."
-      - "I build those experiences end to end, connect them to the tools our clients already rely on, and keep improving them after launch."
+      - "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs."
+      - "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next."
     photo: ""        # /images/team/vedant.jpg (empty = initials card)
     avatar: ""
     location: "India"
     experience_years:
-    focus: ["Full-stack development", "Product & UI", "Integrations"]
+    focus: ["Project leadership", "Data analysis", "Delivery"]
     domains: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"]
     technologies: []
     career:
@@ -649,7 +650,7 @@ Maintenance & support ✦ Built, launched & maintained
 | End to end | Planning, design, build, hosting and launch, handled by one team. |
 | Live in production | Every case study here is a real product in use today. |
 | Here after launch | We maintain what we build, and take over existing projects. |
-| Direct access | You talk to the two people who write the code. |
+| Direct access | You talk to the two partners running your project, not an account manager. |
 
 ### Services
 

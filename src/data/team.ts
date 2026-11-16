@@ -19,21 +19,21 @@ export const team: TeamMember[] = [
   {
     slug: "shantanu-kyada",
     name: "Shantanu Kyada",
-    // TODO: your real title, e.g. "Co-founder · Engineering lead"
-    role: "Co-founder",
-    // TODO: one line on what you're known for.
-    headline: "Full-stack engineer focused on architecture and delivery.",
-    bio: "Works across the stack, from planning and architecture to shipping and maintaining production systems for clients.",
-    // TODO: your own story, in your own words.
+    // TODO: confirm your title. Written from your product-management career; change it if you prefer another.
+    role: "Co-founder · Product",
+    // TODO: replace the headline, bio and story below with your own words. They are neutral drafts based only on
+    // your real roles (Associate Product Manager → Product Manager at GNWebSoft).
+    headline: "Product manager focused on turning business needs into clear, buildable plans.",
+    bio: "Works on the product side of every project: understanding how the client's business runs, shaping the scope and keeping the build on track from first call to launch.",
     about: [
-      "I'm involved in our projects from the first call: understanding how the business works, shaping the scope, and planning how the system should be built so it holds up as the client grows.",
-      "After launch I stay on the product, keeping it fast, secure and up to date, and adding the features the client needs next.",
+      "I work in product management, currently as a Product Manager at GNWebSoft. On our projects I'm involved from the first call: understanding how the client's business works, shaping the scope and turning it into a clear plan the build can follow.",
+      "Once a product is live I stay close to it, looking at how people use it and planning the features the client needs next.",
     ],
     photo: "/images/team/shantanu.jpg",
     avatar: "/images/team/shantanu-avatar.jpg",
     location: "India", // TODO: city
     experienceYears: undefined, // TODO: e.g. 5
-    focus: ["Full-stack development", "Architecture", "Client delivery"],
+    focus: ["Product management", "Scope & planning", "Client delivery"],
     expertise: [
       { label: "Domains", items: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"] },
       // TODO: the languages, frameworks and tools you use most.
@@ -80,20 +80,20 @@ export const team: TeamMember[] = [
   {
     slug: "vedant-chauhan",
     name: "Vedant Chauhan",
-    // TODO: your real title, e.g. "Co-founder · Product & frontend"
-    role: "Co-founder",
-    // TODO: one line on what you're known for.
-    headline: "Full-stack engineer focused on product, UI and integrations.",
-    bio: "Works across the stack, from product design and front-end builds to integrations and keeping live products running smoothly.",
-    // TODO: your own story, in your own words.
+    // TODO: confirm your title. Written from your data-analysis → project-lead career; change it if you prefer another.
+    role: "Co-founder · Delivery & Data",
+    // TODO: replace the headline, bio and story below with your own words. They are neutral drafts based only on
+    // your real roles (Associate Data Analyst → Project Lead at Inkey IT Solutions).
+    headline: "Project lead with a background in data analysis.",
+    bio: "Leads projects from kick-off to launch, bringing a data analyst's eye to how products are planned and improved.",
     about: [
-      "I care about how the software feels to the people who use it every day, whether that's a shopper checking out, a business owner managing bookings or a factory team logging stock.",
-      "I build those experiences end to end, connect them to the tools our clients already rely on, and keep improving them after launch.",
+      "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs.",
+      "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next.",
     ],
     photo: undefined, // "/images/team/vedant.jpg"
     location: "India", // TODO: city
     experienceYears: undefined, // TODO: e.g. 5
-    focus: ["Full-stack development", "Product & UI", "Integrations"],
+    focus: ["Project leadership", "Data analysis", "Delivery"],
     expertise: [
       { label: "Domains", items: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"] },
       // TODO: the languages, frameworks and tools you use most.
