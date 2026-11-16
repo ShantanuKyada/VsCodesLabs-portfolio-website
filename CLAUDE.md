@@ -52,6 +52,8 @@ Node 20.9 or newer. Environment variables: see `.env.example` (copy to `.env.loc
   emailed via Resend). If you add anything that collects data, update `src/data/privacy.ts` and its `updated` date.
 - Hosting is Vercel **Pro** (Hobby is non-commercial only). `<Analytics />` renders only when `VERCEL=1`.
   Launch steps for the owners' accounts are in `docs/launch-guide.md`.
+- **The owners keep the code only on their PC for now:** the repo has no remote. Don't add one, push, or deploy
+  unless they ask.
 - Components: `src/components/{layout,sections,motion,career,hire,projects,contact,ui}`.
 - Design tokens (colours, light/dark, motion) and all custom CSS: `src/app/globals.css`.
 - Images: `public/images/team/` (portraits, avatar crops, timeline photos), `public/images/projects/`.

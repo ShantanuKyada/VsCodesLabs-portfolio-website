@@ -1108,7 +1108,7 @@ portfolio/
 │                           Reveal timing, GSAP/Lenis rules, view transitions, pointer effects) and a done-checklist
 ├── docs/claude-kickoff-prompt.md  how to hand the finished project to Claude Code, plus a prompt that has it
 │                           verify the build, summarise what's missing from the checklist and work through it
-├── docs/launch-guide.md    step-by-step for the owners' accounts: GitHub access, Vercel Pro project and env vars,
+├── docs/launch-guide.md    step-by-step for the owners' accounts: a private GitHub repo, Vercel Pro project and env vars,
 │                           analytics, domain DNS, Resend, Search Console, and troubleshooting
 ├── CONTENT_CHECKLIST.md    everything the partners still need to supply, prioritised 🔴/🟡/⚪
 ├── .env.example            NEXT_PUBLIC_SITE_URL, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL

@@ -288,13 +288,14 @@ on other hosts nothing is loaded. Switch it on in the Vercel project under *Anal
 
 ## Deploying
 
-The code is in a private GitHub repository: `ShantanuKyada/vscodeslabs-website` (branch `main`).
-**Step-by-step instructions for every account (Vercel, domain, Resend, Search Console): [`docs/launch-guide.md`](./docs/launch-guide.md).**
+For now the code is kept **only on your own computer** (git branch `main`, no remote), by choice. Nothing is
+published. When you decide to launch, follow the step-by-step guide for every account (GitHub, Vercel, domain,
+Resend, Search Console): **[`docs/launch-guide.md`](./docs/launch-guide.md).**
 
 **Vercel (recommended).** Use the **Pro** plan: Vercel's free Hobby plan may only be used for personal,
 non-commercial projects, and a business website is commercial.
 
-1. Import the repository at https://vercel.com/new.
+1. Push the code to a private GitHub repository, then import it at https://vercel.com/new.
 2. Add the environment variables from `.env.example`, with `NEXT_PUBLIC_SITE_URL` set to your real domain.
 3. Enable *Analytics* in the project.
 4. Add your domain under *Project → Settings → Domains* and update DNS at your registrar.

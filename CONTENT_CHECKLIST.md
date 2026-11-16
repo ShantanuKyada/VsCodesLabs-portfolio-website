@@ -106,10 +106,12 @@ Project-specific questions:
 
 Step-by-step instructions for everything below: [`docs/launch-guide.md`](./docs/launch-guide.md).
 
-- [x] **GitHub repository**: private repo `ShantanuKyada/vscodeslabs-website`. Add Vedant as a collaborator if he
-  should have access
-- [ ] 🔴 **Hosting: Vercel Pro** (chosen). Vercel's free Hobby plan is for personal, non-commercial use only, so a
-  business site needs Pro. Sign up, import the repo, add the environment variables
+For now you've chosen to keep the code **only on your PC**: there's no GitHub copy and nothing is deployed. The
+items below are for when you decide to launch.
+
+- [ ] 🔴 **GitHub repository** (private), needed before Vercel can build the site. Step 1 of the launch guide
+- [ ] 🔴 **Hosting: Vercel Pro** (chosen for launch). Vercel's free Hobby plan is for personal, non-commercial use
+  only, so a business site needs Pro. Sign up, import the repo, add the environment variables
 - [ ] 🔴 **Domain**: you own one. Tell us the name and registrar, then connect it in Vercel and set
   `NEXT_PUBLIC_SITE_URL`
 - [ ] 🔴 **Resend account** + verified domain + API key, so the contact form can email you

@@ -3,8 +3,9 @@
 Everything here happens in your own accounts, so you do the clicks. Claude can prepare code and settings, but never
 signs up, pays, deploys or changes DNS for you. Work through the steps in order. Each one says what to send back.
 
-**Already done:** the code is in the private GitHub repository `ShantanuKyada/vscodeslabs-website` (branch `main`),
-and Vercel Web Analytics is built in.
+**Right now the code lives only on your PC**, by your choice: the git history is in the project folder and there
+is no GitHub copy. Nothing below is needed until you decide to publish the site. Vercel Web Analytics is already
+built in (it stays off until the site runs on Vercel).
 
 **Before the site goes public:** the 🔴 content items in `CONTENT_CHECKLIST.md` (real email, WhatsApp, partner
 copy, project details) should be done. You can set up hosting now, but wait to point your domain at it until the
@@ -12,9 +13,23 @@ content is ready (step 4), or keep the site behind a login until then (step 2, l
 
 ---
 
-## 1. Give Vedant access to the code (optional, 1 minute)
+## 1. Put the code on GitHub, privately (5 minutes)
 
-GitHub → the repository → *Settings → Collaborators → Add people* → Vedant's GitHub username.
+Vercel builds the site from a GitHub repository, so this comes first.
+
+1. On https://github.com/new create a **private**, empty repository (no README, .gitignore or licence), e.g.
+   `vscodeslabs-website`.
+2. In a terminal in the project folder, connect and upload (or ask Claude to do it):
+
+   ```bash
+   git remote add origin https://github.com/YOUR-USERNAME/vscodeslabs-website.git
+   ```
+
+   ```bash
+   git push -u origin main
+   ```
+
+3. Optional: give Vedant access under the repository's *Settings → Collaborators → Add people*.
 
 ## 2. Vercel: create the project (about 10 minutes)
 
