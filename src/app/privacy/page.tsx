@@ -39,8 +39,8 @@ export default function PrivacyPage() {
 
         <div className="max-w-3xl min-w-0">
           <DevNote>
-            Confirm the retention period, name your hosting and email providers, add your registered business details if
-            you have them, and have the policy reviewed before launch. Edit it in src/data/privacy.ts.
+            Confirm the retention period, name your email provider, add your registered business details if you have
+            them, and have the policy reviewed before launch. Edit it in src/data/privacy.ts.
           </DevNote>
 
           <section

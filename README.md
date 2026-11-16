@@ -16,7 +16,8 @@ and a contact form that emails enquiries to you.
 | Icons | lucide-react |
 | Fonts | Geist Sans and Geist Mono via `next/font` |
 | Contact form | Server Action and [Resend](https://resend.com) email API (no extra SDK) |
-| Hosting | Vercel recommended; any Node.js 20+ host works |
+| Hosting | Vercel Pro recommended; any Node.js 20+ host works |
+| Analytics | Vercel Web Analytics (`@vercel/analytics`, cookie-free, only active on Vercel) |
 
 ## Getting started
 
@@ -52,6 +53,7 @@ portfolio/
 ├── CONTENT_CHECKLIST.md        ← everything we still need from you
 ├── CLAUDE.md                   ← rules and technical notes for Claude (loaded automatically by Claude Code)
 ├── docs/
+│   ├── launch-guide.md           ← step-by-step: Vercel, domain, Resend, analytics, Search Console
 │   ├── claude-kickoff-prompt.md  ← paste into Claude Code to continue development from this code
 │   └── website-build-prompt.md   ← full spec to rebuild the site from scratch
 ├── .env.example                ← environment variables to copy into .env.local
@@ -272,22 +274,36 @@ silently dropping the message.
 `/privacy` explains, in plain language and in line with India's DPDP Act (with a short GDPR note for EU/UK
 clients), what the site collects and why. It's linked from the footer and from the note under every contact form.
 The text lives in `src/data/privacy.ts` and describes what the site actually does today: enquiries are emailed
-through Resend and not stored in a database, there are no cookies or analytics, and the theme choice stays in the
-visitor's browser. **If you add analytics, a booking widget or anything else that collects data, update the policy
-and its `updated` date.** Before launch, confirm the retention period, name your hosting and email providers, and
-have it reviewed (see `CONTENT_CHECKLIST.md`).
+through Resend and not stored in a database, there are no cookies, visits are counted with cookie-free Vercel Web
+Analytics, and the theme choice stays in the visitor's browser. **If you add a booking widget, another analytics
+tool or anything else that collects data, update the policy and its `updated` date.** Before launch, confirm the
+retention period, name your email provider, and have it reviewed (see `CONTENT_CHECKLIST.md`).
+
+## Analytics
+
+Visits are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, the
+`<Analytics />` component in `src/app/layout.tsx`). It sets no cookies, so no consent banner is needed. It's only
+rendered when the site is built on Vercel (`process.env.VERCEL`), because its script only exists there; locally and
+on other hosts nothing is loaded. Switch it on in the Vercel project under *Analytics → Enable*, then redeploy.
 
 ## Deploying
 
-**Vercel (recommended, free tier is enough):**
+The code is in a private GitHub repository: `ShantanuKyada/vscodeslabs-website` (branch `main`).
+**Step-by-step instructions for every account (Vercel, domain, Resend, Search Console): [`docs/launch-guide.md`](./docs/launch-guide.md).**
 
-1. Push this folder to a GitHub repository.
-2. Import the repository at https://vercel.com/new.
-3. Add the environment variables from `.env.example`, with `NEXT_PUBLIC_SITE_URL` set to your real domain.
+**Vercel (recommended).** Use the **Pro** plan: Vercel's free Hobby plan may only be used for personal,
+non-commercial projects, and a business website is commercial.
+
+1. Import the repository at https://vercel.com/new.
+2. Add the environment variables from `.env.example`, with `NEXT_PUBLIC_SITE_URL` set to your real domain.
+3. Enable *Analytics* in the project.
 4. Add your domain under *Project → Settings → Domains* and update DNS at your registrar.
 
+Every push to `main` then deploys automatically. `NEXT_PUBLIC_SITE_URL` is built into the pages, so redeploy after
+changing it.
+
 **Any other Node host (VPS, Render, Railway, etc.):** run `npm run build` and then `npm start`. The app
-listens on port 3000 by default (`PORT` to change).
+listens on port 3000 by default (`PORT` to change). Analytics stays off there.
 
 After going live, submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
 

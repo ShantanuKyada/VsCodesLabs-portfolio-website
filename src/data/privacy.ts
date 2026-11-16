@@ -9,12 +9,13 @@ const partners = team.map((member) => member.name).join(" and ");
  * (DPDP Act) and the GDPR for clients in the EU/UK.
  *
  * It describes what this website actually does: the contact and Hire forms email enquiries through Resend,
- * nothing is stored in a database, the site sets no cookies and has no analytics. If any of that changes
- * (for example you add analytics or a booking widget), update this file and the date below.
+ * nothing is stored in a database, the site sets no cookies, and visits are counted with cookie-free Vercel
+ * Web Analytics (on Vercel only). If any of that changes (for example you add a booking widget or another
+ * analytics tool), update this file and the date below.
  *
  * TODO before launch:
  * - Confirm the retention period in "How long we keep it" (12 months is a suggestion).
- * - Name your hosting and email providers in "Who we share it with" once chosen (e.g. Vercel, Google Workspace).
+ * - Name your email provider in "Who we share it with" (e.g. Google Workspace, Zoho Mail).
  * - Add your registered business name and address to "Who we are", if you have them.
  * - Have the finished policy reviewed by a lawyer or compliance adviser.
  */
@@ -52,13 +53,14 @@ export const privacy = {
       ],
       after: [
         "Like any website, our hosting provider automatically records basic technical information when you visit, such as your IP address, browser type and the pages requested. These logs are used only to keep the site running and secure.",
+        "We also count visits with Vercel Web Analytics, so we can see which pages are useful. It doesn't use cookies and doesn't store your IP address. For each page view it records the page, the site that sent you, your approximate location (country, region and city), and your browser, operating system and device type. Visits are grouped using an anonymous code that is discarded after 24 hours, so we only ever see totals, never who you are.",
       ],
     },
     {
       id: "what-we-dont-collect",
       title: "What we don't collect",
       items: [
-        "This website doesn't set cookies, and it has no analytics, advertising or tracking tools.",
+        "This website doesn't set cookies, and it has no advertising or cross-site tracking tools.",
         "If you use the light/dark switch, your choice is saved in your own browser (local storage) so the site remembers it. It never leaves your device.",
         "We don't need sensitive information such as financial, health or identity documents. Please don't include them in your message.",
       ],
@@ -71,6 +73,7 @@ export const privacy = {
         "To prepare a proposal or quote, if you ask for one.",
         "If we work together, to deliver, support and invoice the project.",
         "To keep the website and our inboxes safe from spam and abuse.",
+        "To see, as anonymous totals, which pages visitors find useful, so we can improve the site.",
         "To meet our legal obligations, such as keeping tax and accounting records.",
       ],
       after: [
@@ -85,7 +88,7 @@ export const privacy = {
       ],
       items: [
         "Resend, which delivers contact-form messages to our inboxes.",
-        "Our website hosting provider, which serves the site and keeps the technical logs described above.",
+        "Vercel, which hosts the website, keeps the technical logs described above and provides our visitor statistics.",
         "Our email provider, where your messages to us are stored.",
       ],
       after: [

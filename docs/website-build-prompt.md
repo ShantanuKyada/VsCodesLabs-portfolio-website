@@ -153,9 +153,13 @@ Use this stack unless your environment requires otherwise. If it does, keep the 
 - **GSAP 3.15** (`gsap`, `gsap/ScrollTrigger`, `@gsap/react` for `useGSAP`; free for commercial use, including
   all plugins) for scroll-scrubbed effects and the hero parallax.
 - **Lenis 1.3** for smooth, inertial wheel scrolling, synced to ScrollTrigger.
+- **Vercel Web Analytics** (`@vercel/analytics` 2.0.1): `<Analytics />` from `@vercel/analytics/next` at the end of
+  `<body>` in the root layout, rendered only when `process.env.VERCEL === "1"` (its script only exists on Vercel, so
+  local and other hosts load nothing). Cookie-free, so no consent banner.
 - No database, CMS or UI component library. Everything else animates with CSS. Keep dependencies minimal and
   pin exact versions.
-- Target hosting: Vercel (must also run with `npm run build && npm start` on any Node 20.9+ host)
+- Target hosting: Vercel **Pro** (the free Hobby plan is for non-commercial use only). Must also run with
+  `npm run build && npm start` on any Node 20.9+ host.
 
 Notes for Next.js 16 with `cacheComponents: true`:
 
@@ -608,7 +612,8 @@ with params read inside `<Suspense>`) addresses one partner. Buttons:
 ### Privacy policy `/privacy`
 
 - Content lives in `src/data/privacy.ts` and describes only what the site really does: the forms email enquiries
-  through Resend (no database), the site sets no cookies and has no analytics, and the theme choice stays in the
+  through Resend (no database), the site sets no cookies, visits are counted with cookie-free Vercel Web Analytics
+  (described in "What we collect", with its data points), and the theme choice stays in the
   visitor's local storage. Partner names and the studio email come from `team.ts` and `site.ts`.
 - `PageHeader`: eyebrow "Legal", H1 "Privacy policy", description "How {studio} collects, uses and protects the
   personal data you share with us, in plain language.", then "Last updated {date}" in small mono caps (a `<time>`
@@ -618,7 +623,7 @@ with params read inside `<Suspense>`) addresses one partner. Buttons:
   (four check-mark points), then each section as `<section id>` with a top border, an H2, paragraphs and accent-dot
   bullet lists. The studio email inside the text becomes a `mailto` link (`link-fx`, ink, medium weight).
 - Sections: Who we are (data fiduciary under the DPDP Act) · What we collect · What we don't collect · How we use it
-  (voluntarily provided, used only for the stated purposes) · Who we share it with (Resend, hosting provider, email
+  (voluntarily provided, used only for the stated purposes) · Who we share it with (Resend, Vercel for hosting and analytics, email
   provider; transfers outside India; WhatsApp) · How long we keep it (12 months for enquiries that don't lead to
   work, marked TODO to confirm) · How we protect it (incl. breach notification) · Your rights (summary/access,
   correction, erasure, withdrawing consent, nomination, grievance redressal, complaint to the Data Protection Board
@@ -1103,6 +1108,8 @@ portfolio/
 │                           Reveal timing, GSAP/Lenis rules, view transitions, pointer effects) and a done-checklist
 ├── docs/claude-kickoff-prompt.md  how to hand the finished project to Claude Code, plus a prompt that has it
 │                           verify the build, summarise what's missing from the checklist and work through it
+├── docs/launch-guide.md    step-by-step for the owners' accounts: GitHub access, Vercel Pro project and env vars,
+│                           analytics, domain DNS, Resend, Search Console, and troubleshooting
 ├── CONTENT_CHECKLIST.md    everything the partners still need to supply, prioritised 🔴/🟡/⚪
 ├── .env.example            NEXT_PUBLIC_SITE_URL, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL
 ├── .gitignore              ignore .env* but keep !.env.example
@@ -1125,7 +1132,7 @@ portfolio/
 - The "other work" list, the real tech stack, the "Why us" numbers, the Hire-page terms (engagement models and
   next steps) and the FAQ policies.
 - Accounts: GitHub, Vercel, Resend, DNS, Search Console, analytics.
-- Legal: confirm the privacy policy's retention period, name the hosting and email providers, add registered
+- Legal: confirm the privacy policy's retention period, name the email provider, add registered
   business details if any, and have the policy reviewed. Optional terms of service.
 
 ## 15. Acceptance criteria

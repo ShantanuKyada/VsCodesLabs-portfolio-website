@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { bootScript } from "@/lib/motion";
 import { ViewTransition } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { SpotlightTracker } from "@/components/motion/spotlight-tracker";
 import { PointerEffects } from "@/components/motion/pointer-effects";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
@@ -78,6 +79,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SpotlightTracker />
         <PointerEffects />
         <SmoothScroll />
+        {/* Cookie-free Vercel Web Analytics. Only on Vercel: elsewhere its script doesn't exist (404). */}
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

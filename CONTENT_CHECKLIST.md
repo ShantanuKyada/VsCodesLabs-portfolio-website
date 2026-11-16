@@ -104,12 +104,19 @@ Project-specific questions:
 
 ## 6. Accounts & setup (one-time)
 
-- [ ] 🔴 **GitHub repository** for the code
-- [ ] 🔴 **Hosting account**: Vercel (free) recommended
-- [ ] 🔴 **Resend account** + verified domain + API key, so the contact form can email you (see README)
+Step-by-step instructions for everything below: [`docs/launch-guide.md`](./docs/launch-guide.md).
+
+- [x] **GitHub repository**: private repo `ShantanuKyada/vscodeslabs-website`. Add Vedant as a collaborator if he
+  should have access
+- [ ] 🔴 **Hosting: Vercel Pro** (chosen). Vercel's free Hobby plan is for personal, non-commercial use only, so a
+  business site needs Pro. Sign up, import the repo, add the environment variables
+- [ ] 🔴 **Domain**: you own one. Tell us the name and registrar, then connect it in Vercel and set
+  `NEXT_PUBLIC_SITE_URL`
+- [ ] 🔴 **Resend account** + verified domain + API key, so the contact form can email you
 - [ ] 🔴 **Domain DNS access** at your registrar (GoDaddy, Hostinger, Namecheap, etc.)
 - [ ] 🟡 **Google Search Console**: verify the domain and submit the sitemap
-- [ ] 🟡 **Analytics**: pick one (Vercel Analytics, Google Analytics 4, or Plausible)
+- [ ] 🟡 **Analytics: Vercel Web Analytics** (chosen; cookie-free). The code is in; switch it on in the Vercel
+  project under *Analytics → Enable*
 - [ ] ⚪ **Google Business Profile**, if you want to show up in local searches
 
 ## 7. Legal
@@ -118,10 +125,10 @@ Project-specific questions:
   and every contact form. → `src/data/privacy.ts`
   - [ ] 🔴 **Retention period**: the policy says enquiries that don't lead to work are deleted within 12 months.
     Confirm or change it
-  - [ ] 🟡 **Name your providers** in "Who we share it with" once chosen (hosting, e.g. Vercel; email, e.g.
-    Google Workspace or Zoho)
+  - [ ] 🟡 **Name your email provider** in "Who we share it with" (e.g. Google Workspace or Zoho Mail). Vercel
+    (hosting and analytics) and Resend are already named
   - [ ] 🟡 **Check the commitments are true for you**: only the two partners read enquiries, no selling or
-    marketing use, no cookies or analytics (update the policy if you add analytics)
+    marketing use, no cookies, cookie-free Vercel Web Analytics only (update the policy if you add other tools)
   - [ ] 🟡 **Have it reviewed** by a lawyer or compliance adviser before launch
   - [ ] ⚪ Registered business name and address, if you have them
 - [ ] ⚪ **Terms of service / engagement terms**, if you want them public

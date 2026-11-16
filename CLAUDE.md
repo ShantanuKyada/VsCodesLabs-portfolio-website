@@ -48,8 +48,10 @@ Node 20.9 or newer. Environment variables: see `.env.example` (copy to `.env.loc
   tech stack), `hire.ts`, `testimonials.ts`, `privacy.ts` (the /privacy policy). Types are in
   `src/types/content.ts`. Empty optional fields hide their UI automatically.
 - Pages: `src/app/` (home, services, projects/[slug], about, team/[slug], hire, hire/[slug], contact, privacy).
-- The privacy policy must match what the site really does (no cookies, no analytics, enquiries emailed via Resend).
-  If you add anything that collects data, update `src/data/privacy.ts` and its `updated` date.
+- The privacy policy must match what the site really does (no cookies, cookie-free Vercel Web Analytics, enquiries
+  emailed via Resend). If you add anything that collects data, update `src/data/privacy.ts` and its `updated` date.
+- Hosting is Vercel **Pro** (Hobby is non-commercial only). `<Analytics />` renders only when `VERCEL=1`.
+  Launch steps for the owners' accounts are in `docs/launch-guide.md`.
 - Components: `src/components/{layout,sections,motion,career,hire,projects,contact,ui}`.
 - Design tokens (colours, light/dark, motion) and all custom CSS: `src/app/globals.css`.
 - Images: `public/images/team/` (portraits, avatar crops, timeline photos), `public/images/projects/`.
