@@ -90,7 +90,8 @@ export const team: TeamMember[] = [
       "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs.",
       "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next.",
     ],
-    photo: undefined, // "/images/team/vedant.jpg"
+    photo: "/images/team/vedant.jpg",
+    avatar: "/images/team/vedant-avatar.jpg",
     location: "India", // TODO: city
     experienceYears: undefined, // TODO: e.g. 5
     focus: ["Project leadership", "Data analysis", "Delivery"],
@@ -106,6 +107,17 @@ export const team: TeamMember[] = [
         organization: "Inkey IT Solutions Pvt. Ltd.",
         start: "2026",
         projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+        // Shown as polaroids beside this role. Add a `caption` (e.g. "Weekend ride") if you like.
+        photos: [
+          {
+            src: "/images/team/vedant-terrace.jpg",
+            alt: "Vedant Chauhan laughing with his arms folded at a table on a terrace lit with string lights",
+          },
+          {
+            src: "/images/team/vedant-celebration.jpg",
+            alt: "Vedant Chauhan smiling in sunglasses and a printed shirt at a colourful outdoor celebration",
+          },
+        ],
       },
       // TODO (optional): add your university and branch.
       { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true },

@@ -33,8 +33,8 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
 
 - [ ] 🔴 **Portrait**, 4:5 portrait orientation, at least 1000×1250, face in the upper third
   - [x] Shantanu: the beach photo (also cropped to a round avatar)
-  - [ ] 🔴 Vedant: still shows his initials. Something with a similar outdoor, natural-light feel will sit best
-    next to Shantanu's
+  - [x] Vedant: the photo on the scooter in daylight (also cropped to a round avatar). Swap it for a more formal
+    portrait later if you prefer
 - [ ] 🔴 **Title / role**: currently "Co-founder · Product" (Shantanu) and "Co-founder · Delivery & Data" (Vedant).
   Confirm or change
 - [ ] 🔴 **Headline, short bio and your story** (2–3 short first-person paragraphs). The old "full-stack engineer"
@@ -50,8 +50,8 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
   - [ ] ⚪ Anything else worth adding: internships, certifications (with a verification link), freelance work,
     or when you started the studio together
   - [x] Shantanu's timeline photos (beside his current role)
-  - [ ] ⚪ **Vedant's timeline photos**, if you want his timeline to match: any photos, ideally portrait, and
-    which role each belongs with. Optional short captions for both of you (e.g. "Weekend ride")
+  - [x] Vedant's timeline photos (beside his current role: the terrace and the outdoor celebration)
+  - [ ] ⚪ Optional short captions for both of you under the timeline photos (e.g. "Weekend ride")
 - [ ] 🟡 **Years of experience** (shown as "N+ years experience"). Your career history starts in 2024, so "2+"
   would be accurate today
 - [ ] 🟡 **LinkedIn and GitHub URLs**, plus a direct email if you want one
