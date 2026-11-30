@@ -94,8 +94,8 @@ partners:
     about:
       - "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs."
       - "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next."
-    photo: ""        # /images/team/vedant.jpg (empty = initials card)
-    avatar: ""
+    photo: "/images/team/vedant.jpg"          # 4:5 portrait, 1024×1280, face in the upper third (supplied separately)
+    avatar: "/images/team/vedant-avatar.jpg"  # square head-and-shoulders crop, 384×384, for small round avatars
     location: "India"
     experience_years:
     focus: ["Project leadership", "Data analysis", "Delivery"]
@@ -103,7 +103,10 @@ partners:
     technologies: []
     career:
       - { kind: "work", title: "Project Lead", organization: "Inkey IT Solutions Pvt. Ltd.", start: "2026",
-          projects: ["apparel-60", "diamond-polymer", "appointment-saas"] }
+          projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+          photos: [
+            { src: "/images/team/vedant-terrace.jpg", alt: "Vedant Chauhan laughing with his arms folded at a table on a terrace lit with string lights" },
+            { src: "/images/team/vedant-celebration.jpg", alt: "Vedant Chauhan smiling in sunglasses and a printed shirt at a colourful outdoor celebration" } ] }
       - { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true }
       - { kind: "work", title: "Associate Data Analyst", organization: "Inkey IT Solutions Pvt. Ltd.", start: "2024", end: "2026",
           projects: ["mv-bot"] }

@@ -129,8 +129,8 @@ and a page at `/projects/<slug>` automatically. It is also added to the sitemap.
 **Adding photos:** put 4:5 portraits (at least 1000×1250, face in the upper third) in `public/images/team/` and set
 `photo` in `team.ts`. The same image is shown as a 5:4 card and, on phones, a 4:3 crop, both kept on the face. For the
 small round avatars, add a square head-and-shoulders crop (at least 256×256) as `avatar`; without one, the avatar
-uses `photo`. Shantanu's portrait and avatar are cropped from his beach photo.
-A styled initials card is shown until then.
+uses `photo`. Shantanu's portrait and avatar are cropped from his beach photo; Vedant's from his photo on the
+scooter. A styled initials card is shown for a partner without a portrait.
 
 **Missing-content notes:** while running `npm run dev`, dashed "To do" boxes point to content that's still
 missing (testimonials, work history, education, technologies). They are never rendered in a production build.
@@ -231,8 +231,8 @@ An entry looks like this:
 
 **Photos:** add `photos: [{ src, alt, caption? }]` to an entry and they appear beside it in the timeline
 as tilted polaroids (under the card on phones), never in the chart. Use 4:5 crops in `public/images/team/`, and
-strip location data from phone photos first: iPhone HEIC files usually carry GPS coordinates. Shantanu's two
-photos are attached to his current role.
+strip location data from phone photos first: iPhone HEIC files usually carry GPS coordinates. Shantanu's and
+Vedant's two photos each are attached to their current roles.
 
 Milestones and certifications are always single dates; set `point: true` for anything else that is one (like a
 graduation year with no start year). Entries marked `sample: true` are placeholders: visible (with a "Sample"
