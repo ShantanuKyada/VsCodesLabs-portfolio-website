@@ -14,6 +14,11 @@ export function whatsappUrl(number: string, message?: string) {
   return message ? `${url}?text=${encodeURIComponent(message)}` : url;
 }
 
+/** "+91 91048 39400" -> "tel:+919104839400" */
+export function telUrl(number: string) {
+  return `tel:${number.replace(/[^\d+]/g, "")}`;
+}
+
 /** Keep only links that have been filled in. */
 export function withHref<T extends { href: string }>(links: readonly T[]) {
   return links.filter((link) => link.href.trim() !== "");

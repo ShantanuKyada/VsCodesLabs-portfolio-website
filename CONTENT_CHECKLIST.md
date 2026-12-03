@@ -17,9 +17,11 @@ provide or decide. Each item names the file it goes into.
 
 ## 2. Contact details
 
-- [ ] 🔴 **Business email**, ideally on your domain (`hello@yourdomain.com`). → `site.ts`
-- [ ] 🔴 **WhatsApp number.** Turns on the floating "Chat on WhatsApp" button (it stays hidden until set). → `site.ts` (`whatsapp`, and optionally edit `whatsappMessage`)
-- [ ] 🟡 **Phone number.** → `site.ts` (`phone`)
+- [x] **Business email**: vscodeslabs@gmail.com. → `site.ts` (`email`)
+  - [ ] ⚪ Switch to an address on your own domain once you have one
+- [x] **WhatsApp number**: Vedant's (+91 91735 08734), which turns on the floating chat button. → `site.ts`
+  (`whatsapp`, and optionally edit `whatsappMessage`)
+- [x] **Phone numbers**: Shantanu +91 91048 39400, Vedant +91 91735 08734, listed by name. → `phone` in `team.ts`
 - [ ] 🟡 **City / location** to display. → `site.ts`
 - [ ] 🟡 **Company profiles:** LinkedIn, GitHub, Instagram, Upwork/Fiverr/Clutch if you use them. → `site.ts`
 - [ ] 🟡 **Budget ranges and currency** for the contact form (currently in ₹). → `site.ts` (`budgets`)
@@ -39,21 +41,24 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
   Confirm or change
 - [ ] 🔴 **Headline, short bio and your story** (2–3 short first-person paragraphs). The old "full-stack engineer"
   placeholders are gone; what's there now are neutral drafts written only from your real roles (product management
-  for Shantanu, data analysis → project lead for Vedant). Replace them with your own words, or approve them
+  for Shantanu; Data Analyst at Inkey IT Solutions and co-founder of the studio for Vedant). Replace them with your
+  own words, or approve them
 - [ ] 🟡 **Focus areas** (three tags under your name): currently "Product management · Scope & planning · Client
-  delivery" and "Project leadership · Data analysis · Delivery". Confirm or change
+  delivery" and "Data analysis · Delivery" (Vedant has room for a third). Confirm or change
 - [ ] 🔴 **Technologies** you use most (the "Technologies" group is empty right now)
 - [x] **Career history**: both partners' real roles, graduation and projects are in, plotted on each profile and
   in the About page's "Our journey" chart. → `career` in `src/data/team.ts`
   - [ ] ⚪ **University and branch** for each B.Tech (e.g. "B.Tech, Computer Engineering · XYZ University"),
     so the graduation entry names where you studied
-  - [ ] ⚪ Anything else worth adding: internships, certifications (with a verification link), freelance work,
-    or when you started the studio together
+  - [x] Vedant's real timeline: Data Analyst at Inkey IT Solutions (Jan 2025 – present), B.Tech (2025), and
+    Co-founder · VSCodesLabs (2025 – present) with every studio project
+  - [ ] ⚪ Shantanu's Co-founder · VSCodesLabs entry (and its start date), if you want it on his timeline too
+  - [ ] ⚪ Anything else worth adding: internships, certifications (with a verification link), freelance work
   - [x] Shantanu's timeline photos (beside his current role)
-  - [x] Vedant's timeline photos (beside his current role: the terrace and the outdoor celebration)
+  - [x] Vedant's timeline photos (beside his Co-founder entry: the terrace and the outdoor celebration)
   - [ ] ⚪ Optional short captions for both of you under the timeline photos (e.g. "Weekend ride")
-- [ ] 🟡 **Years of experience** (shown as "N+ years experience"). Your career history starts in 2024, so "2+"
-  would be accurate today
+- [ ] 🟡 **Years of experience** (shown as "N+ years experience"). Shantanu's career history starts in 2024 and
+  Vedant's in January 2025, so check what's accurate for each of you before setting it
 - [ ] 🟡 **LinkedIn and GitHub URLs**, plus a direct email if you want one
 - [ ] 🟡 **City**, and the **languages** you speak with clients (e.g. English, Hindi, Gujarati)
 - [x] **Which projects each of you worked on**: both of you on all four, matching your career history.

@@ -72,6 +72,7 @@ export const team: TeamMember[] = [
     languages: [], // TODO: e.g. ["English", "Hindi", "Gujarati"]
     quote: undefined, // TODO: one line about how you work with clients
     email: "", // TODO: direct email, or leave empty to use the studio email
+    phone: "+91 91048 39400",
     links: [
       { label: "LinkedIn", href: "" },
       { label: "GitHub", href: "" },
@@ -80,21 +81,22 @@ export const team: TeamMember[] = [
   {
     slug: "vedant-chauhan",
     name: "Vedant Chauhan",
-    // TODO: confirm your title. Written from your data-analysis → project-lead career; change it if you prefer another.
+    // TODO: confirm your title. Written from your Data Analyst role and your work on every studio project.
     role: "Co-founder · Delivery & Data",
     // TODO: replace the headline, bio and story below with your own words. They are neutral drafts based only on
-    // your real roles (Associate Data Analyst → Project Lead at Inkey IT Solutions).
-    headline: "Project lead with a background in data analysis.",
-    bio: "Leads projects from kick-off to launch, bringing a data analyst's eye to how products are planned and improved.",
+    // your real roles (Data Analyst at Inkey IT Solutions since January 2025; co-founder of VSCodesLabs since 2025).
+    headline: "Data analyst and co-founder of VSCodesLabs.",
+    bio: "Has worked on every VSCodesLabs project, bringing a data analyst's eye to how products are planned and improved.",
     about: [
-      "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs.",
+      "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and Appointment SaaS.",
       "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next.",
     ],
     photo: "/images/team/vedant.jpg",
     avatar: "/images/team/vedant-avatar.jpg",
     location: "India", // TODO: city
     experienceYears: undefined, // TODO: e.g. 5
-    focus: ["Project leadership", "Data analysis", "Delivery"],
+    // TODO (optional): a third focus area in your own words.
+    focus: ["Data analysis", "Delivery"],
     expertise: [
       { label: "Domains", items: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"] },
       // TODO: the languages, frameworks and tools you use most.
@@ -102,11 +104,12 @@ export const team: TeamMember[] = [
     ],
     career: [
       {
-        kind: "work",
-        title: "Project Lead",
-        organization: "Inkey IT Solutions Pvt. Ltd.",
-        start: "2026",
-        projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+        kind: "founder",
+        title: "Co-founder",
+        organization: "VSCodesLabs",
+        start: "2025",
+        // Every studio project so far.
+        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot"],
         // Shown as polaroids beside this role. Add a `caption` (e.g. "Weekend ride") if you like.
         photos: [
           {
@@ -119,20 +122,19 @@ export const team: TeamMember[] = [
           },
         ],
       },
-      // TODO (optional): add your university and branch.
-      { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true },
       {
         kind: "work",
-        title: "Associate Data Analyst",
+        title: "Data Analyst",
         organization: "Inkey IT Solutions Pvt. Ltd.",
-        start: "2024",
-        end: "2026",
-        projects: ["mv-bot"],
+        start: "2025-01",
       },
+      // TODO (optional): add your university and branch.
+      { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true },
     ],
     languages: [],
     quote: undefined,
     email: "",
+    phone: "+91 91735 08734",
     links: [
       { label: "LinkedIn", href: "" },
       { label: "GitHub", href: "" },
@@ -146,4 +148,9 @@ export function getMember(slug: string) {
 
 export function firstName(member: TeamMember) {
   return member.name.split(" ")[0];
+}
+
+/** Partners' phone numbers, labelled with first names, for the contact page, footer and studio Hire page. */
+export function partnerPhones() {
+  return team.flatMap((member) => (member.phone ? [{ name: firstName(member), phone: member.phone }] : []));
 }

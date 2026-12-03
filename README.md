@@ -104,7 +104,8 @@ You should rarely need to touch components. Edit the files in `src/data/`:
 
 | To change… | Edit |
 | --- | --- |
-| Studio name, email, phone, WhatsApp, socials | `src/data/site.ts` |
+| Studio name, email, WhatsApp, socials | `src/data/site.ts` |
+| Partners' phone numbers | `phone` on each partner in `src/data/team.ts`: listed by first name on /contact, in the footer and on the studio Hire page; a partner's own Hire page shows only theirs |
 | WhatsApp chat button and its pre-filled message | `whatsapp` / `whatsappMessage` in `src/data/site.ts` (button is hidden while the number is empty) |
 | Add, remove or reorder a project | `src/data/projects.ts` (`featured: true` shows it on the home page) |
 | Smaller projects without a case study | `otherWork` in `src/data/projects.ts` |
@@ -161,7 +162,6 @@ reduced-motion visitors.
 | Words rising out of a mask | Section headings, page titles | `components/ui/split-words.tsx` + `.word` styles |
 | Shimmering accent text | Hero and Hire headlines | `.text-shimmer` |
 | Cursor spotlight | Cards with the `spotlight` class, and the footer wordmark, whose letters light up under the cursor (mouse/pen only) | `components/motion/spotlight-tracker.tsx`; `.wordmark-light` in `globals.css` |
-| Reading-progress bar | Top of every page | `.scroll-progress` (CSS scroll-driven animation) |
 | Fanned project covers | "Why us" tiles | `.fan-card` |
 | Page transitions and morphs | Every navigation; project covers and portraits morph card → page | React `<ViewTransition>` |
 | Light/dark theme reveal | Header toggle | `components/layout/theme-toggle.tsx` (View Transitions API) |
@@ -231,8 +231,8 @@ An entry looks like this:
 
 **Photos:** add `photos: [{ src, alt, caption? }]` to an entry and they appear beside it in the timeline
 as tilted polaroids (under the card on phones), never in the chart. Use 4:5 crops in `public/images/team/`, and
-strip location data from phone photos first: iPhone HEIC files usually carry GPS coordinates. Shantanu's and
-Vedant's two photos each are attached to their current roles.
+strip location data from phone photos first: iPhone HEIC files usually carry GPS coordinates. Shantanu's two
+photos are attached to his current role, and Vedant's to his Co-founder · VSCodesLabs entry.
 
 Milestones and certifications are always single dates; set `point: true` for anything else that is one (like a
 graduation year with no start year). Entries marked `sample: true` are placeholders: visible (with a "Sample"

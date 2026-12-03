@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/data/site";
+import { partnerPhones } from "@/data/team";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/section-heading";
 import { ContactForm } from "@/components/contact/contact-form";
-import { whatsappUrl, withHref } from "@/lib/utils";
+import { telUrl, whatsappUrl, withHref } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,7 +15,12 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const details = [
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    site.phone && { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    ...partnerPhones().map(({ name, phone }) => ({
+      icon: Phone,
+      label: `Phone · ${name}`,
+      value: phone,
+      href: telUrl(phone),
+    })),
     site.whatsapp && {
       icon: MessageCircle,
       label: "WhatsApp",

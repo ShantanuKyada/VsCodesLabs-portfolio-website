@@ -37,9 +37,9 @@ studio_name: "VSCodesLabs"              # the company name, used everywhere
 monogram: "V/S"                          # 2–3 characters for the logo mark and favicon
 tagline: "Software that runs your business"
 domain: "https://yourdomain.com"
-email: "hello@yourdomain.com"
-phone: ""                                # leave empty to hide
-whatsapp: ""                             # e.g. "+91 98765 43210"; empty hides the chat button
+email: "vscodeslabs@gmail.com"
+# phone numbers are per partner: `phone` under each partner below (empty = hidden)
+whatsapp: "+91 91735 08734"              # Vedant's; empty hides the chat button
 whatsapp_message: "Hi! I found your website and would like to talk about a project."
 location: "India · Working with clients everywhere"
 availability: "Taking on new projects"
@@ -84,35 +84,36 @@ partners:
     languages: []     # e.g. ["English", "Hindi", "Gujarati"]
     quote: ""         # one line on how you work with clients
     email: ""         # empty = studio email
+    phone: "+91 91048 39400"
     linkedin: ""
     github: ""
   - slug: "vedant-chauhan"
     name: "Vedant Chauhan"
     role: "Co-founder · Delivery & Data"
-    headline: "Project lead with a background in data analysis."
-    bio: "Leads projects from kick-off to launch, bringing a data analyst's eye to how products are planned and improved."
+    headline: "Data analyst and co-founder of VSCodesLabs."
+    bio: "Has worked on every VSCodesLabs project, bringing a data analyst's eye to how products are planned and improved."
     about:
-      - "I started out in data analysis and now work as a Project Lead at Inkey IT Solutions. On our projects I keep the work organised, from planning the milestones to checking that each release does what the client needs."
+      - "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and Appointment SaaS."
       - "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next."
     photo: "/images/team/vedant.jpg"          # 4:5 portrait, 1024×1280, face in the upper third (supplied separately)
     avatar: "/images/team/vedant-avatar.jpg"  # square head-and-shoulders crop, 384×384, for small round avatars
     location: "India"
     experience_years:
-    focus: ["Project leadership", "Data analysis", "Delivery"]
+    focus: ["Data analysis", "Delivery"]
     domains: ["E-commerce", "SaaS platforms", "Factory & business software", "AI chatbots"]
     technologies: []
     career:
-      - { kind: "work", title: "Project Lead", organization: "Inkey IT Solutions Pvt. Ltd.", start: "2026",
-          projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+      - { kind: "founder", title: "Co-founder", organization: "VSCodesLabs", start: "2025",
+          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot"],
           photos: [
             { src: "/images/team/vedant-terrace.jpg", alt: "Vedant Chauhan laughing with his arms folded at a table on a terrace lit with string lights" },
             { src: "/images/team/vedant-celebration.jpg", alt: "Vedant Chauhan smiling in sunglasses and a printed shirt at a colourful outdoor celebration" } ] }
+      - { kind: "work", title: "Data Analyst", organization: "Inkey IT Solutions Pvt. Ltd.", start: "2025-01" }
       - { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true }
-      - { kind: "work", title: "Associate Data Analyst", organization: "Inkey IT Solutions Pvt. Ltd.", start: "2024", end: "2026",
-          projects: ["mv-bot"] }
     languages: []
     quote: ""
     email: ""
+    phone: "+91 91735 08734"
     linkedin: ""
     github: ""
 
@@ -139,7 +140,7 @@ The site must:
   who worked on what, and client testimonials.
 - **Feel creative and modern, not plain**: a playful light/dark switch, page transitions with shared-element morphs,
   staggered entrances, words that rise in, scroll reveals, count-up numbers, a scrolling ticker, a cursor
-  spotlight, a reading-progress bar and hover micro-interactions. All of it stays fast, never gets in the way, and
+  spotlight and hover micro-interactions. All of it stays fast, never gets in the way, and
   switches off for reduced-motion users.
 - Be easy for non-developers to update: **all content lives in a few data files**, never hard-coded in components.
 
@@ -230,6 +231,7 @@ type TeamMember = {
   expertise: { label: string; items: string[] }[];   // e.g. Domains, Technologies; empty groups hidden
   career: CareerEntry[];
   languages: string[]; quote?: string; email?: string;
+  phone?: string; // with country code; listed by first name on /contact, the footer and the studio Hire page
   links: { label: string; href: string }[];
 };
 type CareerEntry = {
@@ -303,14 +305,13 @@ Data files:
     button. The menu closes when a link is tapped.
   - Every "Start a project" button on the site (hero and CTA band) also links to `/hire`.
 - **Footer** with four columns: logo + description · Services (links to `/services#<id>`) · Studio (nav links) ·
-  Contact (email, phone if set, location, socials if set). A bottom row reads "© {year} {studio}. All rights reserved."
+  Contact (email, each partner's phone with their first name in brackets if set, location, socials if set). A bottom row reads "© {year} {studio}. All rights reserved."
   on the left and, on the right, a "Privacy policy" link (→ `/privacy`, `link-fx`) followed by "Designed, built and
   maintained in-house." Below that, an **oversized wordmark**
   of the studio name fades into view, partly cut off by the bottom edge (section 8).
 - **Floating WhatsApp button** (section 11).
 - **Global effects**, mounted once in the root layout:
   - The `<head>` boot script (theme + motion flags)
-  - A reading-progress bar
   - A film-grain overlay
   - The spotlight tracker
   - `<ViewTransition default="page">` around `<main>`, for page transitions
@@ -450,7 +451,7 @@ Data files:
 9. **CTA band**: a dark rounded panel (`bg-ink`) with a blurred accent glow in the top-right corner. Title "Have a
    project in mind?"; text "Tell us what you're building. We'll get back with questions, a rough timeline and next
    steps."; a light "Start a project →" button (inverse variant) and "or email {email}".
-10. A JSON-LD `ProfessionalService` script with name, description, url, email, telephone (if set),
+10. A JSON-LD `ProfessionalService` script with name, description, url, email, telephone (the partners' numbers, if set),
    `areaServed: "Worldwide"`, `knowsAbout` set to the service titles, and `founder` set to the partners as `Person` objects.
 
 ### Services `/services`
@@ -581,7 +582,8 @@ with params read inside `<Suspense>`) addresses one partner. Buttons:
      directly with {names}, from the first call to long after launch."; for a partner, their headline + bio, plus
      location, experience and focus chips.
    - Buttons: "Write your brief ↓" (anchor `#brief`) and "See our work" (studio) or "View {name}'s profile" (partner).
-   - Direct contact links: email, WhatsApp and phone, where set.
+   - Direct contact links: email, WhatsApp and phone, where set (a partner's page shows only their own number; the
+     studio page lists both, each followed by the partner's first name).
    - Right side: for the studio, both portraits (the second offset down), each linking to that partner's Hire page;
      for a partner, their single portrait.
 2. **`#brief` section** (surface band):
@@ -607,7 +609,7 @@ with params read inside `<Suspense>`) addresses one partner. Buttons:
 
 - Header: eyebrow "Contact"; H1 "Let's talk about your project."; description "Share a few details and we'll
   come back with questions, ideas and next steps. {response_time}"
-- Left column: contact rows with round outlined icons, covering Email (mailto), Phone (tel, if set), WhatsApp ("Chat with
+- Left column: contact rows with round outlined icons, covering Email (mailto), one Phone row per partner labelled "Phone · {first name}" (tel, if set), WhatsApp ("Chat with
   us", if set) and Location, followed by social links if set.
 - Right column: the contact form (section 10), including a "Who would you like to work with?" select
   (Either of us / each partner).
@@ -805,7 +807,7 @@ AI & integrations: OpenAI / LLM APIs, Payment gateways, WhatsApp & SMS APIs
 **Tone:** editorial, confident and a little playful. Warm off-white canvas (near-black in dark mode), near-black
 ink, one blue accent with violet and coral supporting colours, generous whitespace, thin 1px borders and large
 rounded corners. Motion should feel smooth and purposeful: no stock photos, no emoji in the UI, no bouncing for
-the sake of it, and gradients only on project covers, accent text, the progress bar and soft background glows.
+the sake of it, and gradients only on project covers, accent text and soft background glows.
 Reference sites for the motion language are Sidejob (itsasidejob.com), Butter (butter.video), NK Studio
 (nk.studio) and gsap.com. Borrow their *techniques* (a pinned word list, parallax depth, two-tone type),
 never their 3D/WebGL scenes, loaders or neon palettes. The "How we work" deck is our own: a physical,
@@ -887,8 +889,6 @@ When `cover.image` is set, show it with `next/image` (fill, object-cover) instea
   section 6, Home → Process).
 - **Cursor spotlight**: a radial glow follows the mouse across cards with the `.spotlight` class (and the footer
   wordmark, below). One passive pointermove listener feeds the position as `--mx/--my`.
-- **Reading-progress bar**: a 3px accent gradient fixed at the top, driven by a CSS scroll-driven animation
-  (`animation-timeline: scroll()`).
 - **Film grain**: a fixed SVG-noise overlay at 3.5% opacity (6% in dark mode).
 - **Why us as a bento grid**: one large tile, two small and one wide. Each stat can have a `visual`:
   - `projects`: fanned project covers that spread out on hover
@@ -922,7 +922,6 @@ When `cover.image` is set, show it with `next/image` (fill, object-cover) instea
   - `menu` (mobile dropdown fade-down)
 - Also define:
   - `shimmer` (background-position, 7s)
-  - `grow-progress` (scaleX for the progress bar)
   - `word-up` (translateY 110% → 0)
   - `theme-reveal` (clip-path circle)
   - `vt-fade-out`, `vt-fade-in` and `via-blur` for page transitions
@@ -1011,7 +1010,7 @@ src/components/
               avatar.tsx (Portrait + Avatar: photo or initials. Portrait uses `object-position: 50% 20%`
               so 5:4 and 4:3 crops keep the face; Avatar prefers `avatar`, else `photo` at the same position), dev-note.tsx (development-only reminder),
               split-words.tsx (word masks for rising headings), page-skeleton.tsx (Suspense fallback)
-src/lib/utils.ts   cn(), displayUrl(), withHref(), whatsappUrl()
+src/lib/utils.ts   cn(), displayUrl(), withHref(), whatsappUrl(), telUrl()
 src/lib/motion.ts  delay(), bootScript (applies the saved theme, sets data-motion, 3s safety fallback)
 src/lib/gsap.ts    registers ScrollTrigger + useGSAP once; exports gsap, ScrollTrigger, useGSAP, MOTION_OK
 src/lib/career.ts  careerKinds, toYears(), formatPeriod(), visibleCareer(), sortNewestFirst(), now()
@@ -1089,7 +1088,7 @@ src/app/hire/page.tsx, src/app/hire/[slug]/page.tsx, src/app/team/[slug]/page.ts
 - Mark decorative icons and illustrations `aria-hidden`. Give images meaningful `alt` text.
 - Mobile menu button with `aria-expanded`, `aria-controls` and a dynamic `aria-label`.
 - Respect `prefers-reduced-motion` everywhere: no entrances, reveals, word rises, floats, shimmer, marquee
-  scrolling, progress bar, count-ups, theme circle, page transitions, smooth scrolling, parallax, the process deck's
+  scrolling, count-ups, theme circle, page transitions, smooth scrolling, parallax, the process deck's
   card moves and wiggle (moves are instant) or services wheel (it falls back to the grid).
 - GSAP effects live inside `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)`. Never use
   ScrollTrigger `pin` with React; pin with CSS `sticky` and only scrub animations.
@@ -1127,7 +1126,7 @@ portfolio/
 
 `CONTENT_CHECKLIST.md` must cover:
 - Brand and domain: name, logo, colour.
-- Contact details: email, WhatsApp, phone, socials, budget currency.
+- Contact details: email, WhatsApp, each partner's phone, socials, budget currency.
 - For each partner: role, headline, bio, story, 4:5 portrait, technologies, links, languages. The **career
   history** in section 0 is real and filled in; the checklist only asks for optional extras (university and branch
   for the B.Tech, certifications, freelance work, the studio's start date).
@@ -1160,7 +1159,7 @@ portfolio/
       from the mobile menu. Both themes look deliberate.
 - [ ] Clicking a project card morphs its cover into the case study, and clicking a founder card morphs the
       portrait into the profile. The dev console stays free of errors and hydration warnings.
-- [ ] The footer wordmark spans the page without overflowing, the progress bar tracks the scroll, and the
+- [ ] The footer wordmark spans the page without overflowing, there is no reading-progress bar at the top, and the
       spotlight follows the cursor on cards and lights up the footer wordmark's letters.
 - [ ] On desktop, scrolling the services wheel advances one service at a time, and clicking a name jumps to it.
       Phones, reduced motion and no-JS show the card grid instead.

@@ -105,6 +105,11 @@ export type TeamMember = {
   quote?: string;
   /** Direct email. Falls back to the studio email when empty. */
   email?: string;
+  /**
+   * Direct phone with country code, e.g. "+91 98765 43210". Listed with the partner's first name on /contact,
+   * in the footer and on the studio Hire page, and alone on the partner's own Hire page. Hidden when empty.
+   */
+  phone?: string;
   links: { label: string; href: string }[];
 };
 
