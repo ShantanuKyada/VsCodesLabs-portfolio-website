@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { navigation, site } from "@/data/site";
 import { services } from "@/data/services";
+import { partnerPhones } from "@/data/team";
 import { Container } from "@/components/ui/container";
-import { withHref } from "@/lib/utils";
+import { telUrl, withHref } from "@/lib/utils";
 import { Logo } from "./logo";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -43,13 +44,14 @@ export function SiteFooter() {
               {site.email}
             </a>
           </li>
-          {site.phone && (
-            <li>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-fx hover:text-ink">
-                {site.phone}
-              </a>
+          {partnerPhones().map(({ name, phone }) => (
+            <li key={phone}>
+              <a href={telUrl(phone)} className="link-fx hover:text-ink">
+                {phone}
+              </a>{" "}
+              <span className="text-muted/80">({name})</span>
             </li>
-          )}
+          ))}
           <li>{site.location}</li>
           {socials.map((link) => (
             <li key={link.label}>

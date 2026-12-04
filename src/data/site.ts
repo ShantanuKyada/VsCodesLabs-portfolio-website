@@ -14,14 +14,14 @@ export const site = {
   // Set NEXT_PUBLIC_SITE_URL in .env once you have a domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  // TODO: your real contact details. Empty strings are hidden on the site.
-  email: "hello@yourdomain.com",
-  phone: "",
+  // Contact details. Empty strings are hidden on the site.
+  // Phone numbers are per partner: `phone` in src/data/team.ts, listed with each partner's first name.
+  email: "vscodeslabs@gmail.com",
   /**
-   * WhatsApp number with country code, e.g. "+91 98765 43210".
+   * WhatsApp number with country code, e.g. "+91 98765 43210" (currently Vedant's).
    * Turns on the floating chat button on every page and the WhatsApp link on /contact.
    */
-  whatsapp: "",
+  whatsapp: "+91 91735 08734",
   /** Message pre-filled in the visitor's WhatsApp when they tap the button. */
   whatsappMessage: "Hi! I found your website and would like to talk about a project.",
   location: "India · Working with clients everywhere",

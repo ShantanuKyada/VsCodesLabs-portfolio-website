@@ -66,7 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <div aria-hidden="true" className="scroll-progress" />
         <SiteHeader />
         {/* Cross-fades page content on navigation (styles: "Page transitions" in globals.css). */}
         <ViewTransition default="page">

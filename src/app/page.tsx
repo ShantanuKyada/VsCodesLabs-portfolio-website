@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 import { services } from "@/data/services";
-import { team } from "@/data/team";
+import { partnerPhones, team } from "@/data/team";
 import { Hero } from "@/components/sections/hero";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { FeaturedWork } from "@/components/sections/featured-work";
@@ -13,6 +13,7 @@ import { Cta } from "@/components/sections/cta";
 
 export default function HomePage() {
   // Structured data so search engines understand who you are.
+  const phones = partnerPhones().map(({ phone }) => phone);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -20,7 +21,7 @@ export default function HomePage() {
     description: site.description,
     url: site.url,
     email: site.email,
-    ...(site.phone && { telephone: site.phone }),
+    ...(phones.length > 0 && { telephone: phones }),
     areaServed: "Worldwide",
     knowsAbout: services.map((service) => service.title),
     founder: team.map((member) => ({
@@ -28,6 +29,7 @@ export default function HomePage() {
       name: member.name,
       jobTitle: member.role,
       url: `${site.url}/team/${member.slug}`,
+      ...(member.phone && { telephone: member.phone }),
     })),
   };
 

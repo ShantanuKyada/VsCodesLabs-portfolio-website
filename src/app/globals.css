@@ -311,34 +311,6 @@ body {
  * Creative details
  * ---------------------------------------------------------------- */
 
-/* Reading-progress bar at the very top. Pure CSS (scroll-driven animation); hidden where unsupported. */
-.scroll-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 60;
-      height: 3px;
-      transform-origin: left;
-      background: linear-gradient(90deg, var(--accent), var(--kind-founder), var(--kind-milestone));
-      animation: grow-progress linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-@keyframes grow-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 /* Spotlight: a soft glow that follows the cursor over cards (position set by <SpotlightTracker>). */
 .spotlight {
   position: relative;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/data/site";
-import { firstName, team } from "@/data/team";
+import { firstName, partnerPhones, team } from "@/data/team";
 import { featuredProjects, projectsByMember } from "@/data/projects";
 import { engagementModels, nextSteps } from "@/data/hire";
 import type { TeamMember } from "@/types/content";
@@ -14,7 +14,7 @@ import { ProjectCover } from "@/components/projects/project-cover";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Faq } from "@/components/sections/faq";
 import { Reveal } from "@/components/motion/reveal";
-import { cn, whatsappUrl } from "@/lib/utils";
+import { cn, telUrl, whatsappUrl } from "@/lib/utils";
 import { delay } from "@/lib/motion";
 
 /**
@@ -357,6 +357,8 @@ function DirectContact({
   style?: React.CSSProperties;
 }) {
   const email = member?.email || site.email;
+  // A partner's page shows only their number; the studio page lists both partners' numbers by name.
+  const phones = member ? (member.phone ? [{ name: "", phone: member.phone }] : []) : partnerPhones();
   return (
     <ul className={cn("flex flex-wrap gap-x-6 gap-y-3 text-sm", className)} style={style}>
       <li>
@@ -376,16 +378,14 @@ function DirectContact({
           </a>
         </li>
       )}
-      {site.phone && (
-        <li>
-          <a
-            href={`tel:${site.phone.replace(/\s/g, "")}`}
-            className="inline-flex items-center gap-2 font-medium hover:text-accent"
-          >
-            <Phone className="size-4 text-muted" aria-hidden="true" /> {site.phone}
+      {phones.map(({ name, phone }) => (
+        <li key={phone}>
+          <a href={telUrl(phone)} className="inline-flex items-center gap-2 font-medium hover:text-accent">
+            <Phone className="size-4 text-muted" aria-hidden="true" /> {phone}
+            {name && <span className="font-normal text-muted">({name})</span>}
           </a>
         </li>
-      )}
+      ))}
     </ul>
   );
 }
