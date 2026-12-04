@@ -68,7 +68,23 @@ export type Project = {
     image?: string;
     imageAlt?: string;
   };
+  /** Extra screenshots, shown in the "A closer look" gallery near the end of the case study. Leave out to hide it. */
+  gallery?: ProjectShot[];
   featured: boolean;
+};
+
+export type ProjectShot = {
+  /**
+   * Path in /public, e.g. "/images/projects/apparel-60-product.jpg".
+   * Desktop: 1600×1000 (16:10). Phone: 780×1688 (a 390×844 screen at 2×).
+   */
+  src: string;
+  /** What the screenshot shows, for screen readers. */
+  alt: string;
+  /** Optional short caption, shown under the screenshot. */
+  caption?: string;
+  /** "desktop" (the default) is shown in a browser frame; "phone" in a phone frame on the cover colours. */
+  device?: "desktop" | "phone";
 };
 
 export type TeamMember = {

@@ -12,6 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { TestimonialAuthor } from "@/components/sections/testimonials";
 import { delay } from "@/lib/motion";
 import { ProjectCover } from "@/components/projects/project-cover";
+import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/section-heading";
@@ -210,6 +211,12 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
           )}
         </div>
       </Container>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <Container>
+          <ProjectGallery project={project} />
+        </Container>
+      )}
 
       {next && next.slug !== project.slug && (
         <Container>

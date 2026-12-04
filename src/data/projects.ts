@@ -48,7 +48,50 @@ export const projects: Project[] = [
       },
     ],
     results: ["Live in production at apparel60.co.in", "Maintained by us since launch"],
-    cover: { variant: "store", from: "#f97362", to: "#f6b35c" },
+    cover: {
+      variant: "store",
+      from: "#f97362",
+      to: "#f6b35c",
+      image: "/images/projects/apparel-60.jpg",
+      imageAlt:
+        "Apparel 60 home page: a “Just Arrived” banner beside a model in a purple floral wrap top and dark jeans",
+    },
+    // Screenshots of the live store, shown in the case study's "A closer look" gallery.
+    gallery: [
+      {
+        src: "/images/projects/apparel-60-product.jpg",
+        alt: "Apparel 60 product page for a maroon co-ord set, with colour and size options, Add to Cart and Buy Now",
+        caption: "Product page with colours, sizes, Add to Cart and Buy Now.",
+      },
+      {
+        src: "/images/projects/apparel-60-catalogue.jpg",
+        alt: "Apparel 60 catalogue: a grid of women's tops and trousers beside category and availability filters",
+        caption: "The full catalogue, with category filters and sorting.",
+      },
+      {
+        src: "/images/projects/apparel-60-best-sellers.jpg",
+        alt: "Apparel 60 Best Sellers row on the home page, showing shorts and co-ord sets with prices in rupees",
+        caption: "Best sellers on the home page, with Quick Add.",
+      },
+      {
+        src: "/images/projects/apparel-60-phone-home.jpg",
+        alt: "Apparel 60 on a phone: the “Brands You Know” banner with a model in an orange printed shirt",
+        caption: "Home",
+        device: "phone",
+      },
+      {
+        src: "/images/projects/apparel-60-phone-trending.jpg",
+        alt: "Apparel 60 on a phone: the Trending section, a two-column grid of women's tops and trousers with prices",
+        caption: "Trending",
+        device: "phone",
+      },
+      {
+        src: "/images/projects/apparel-60-phone-women.jpg",
+        alt: "Apparel 60 on a phone: the Women collection page with category chips and product photos",
+        caption: "Women's collection",
+        device: "phone",
+      },
+    ],
     featured: true,
   },
   {
