@@ -125,7 +125,13 @@ You should rarely need to touch components. Edit the files in `src/data/`:
 and a page at `/projects/<slug>` automatically. It is also added to the sitemap.
 
 **Adding screenshots:** put the image in `public/images/projects/` and set `cover.image` in the project, e.g.
-`image: "/images/projects/apparel-60.jpg"`. Until then a drawn illustration in the project's colours is shown.
+`image: "/images/projects/apparel-60.jpg"`. It's shown inside a browser window on the project's colours, like the
+drawn illustration that appears until then.
+For more screenshots, list them in the project's `gallery` (`src`, `alt`, optional `caption`, and
+`device: "phone"` for phone shots). They appear in an "A closer look" section near the end of the case study:
+desktop shots (1600×1000) in browser frames, the first one full width when there's an odd number, and phone shots
+(780×1688, a 390×844 screen at 2×) side by side in phone frames on the project's cover colours. Without a
+`gallery` the section is hidden. Apparel 60 has a cover and a gallery taken from the live store.
 
 **Adding photos:** put 4:5 portraits (at least 1000×1250, face in the upper third) in `public/images/team/` and set
 `photo` in `team.ts`. The same image is shown as a 5:4 card and, on phones, a 4:3 crop, both kept on the face. For the

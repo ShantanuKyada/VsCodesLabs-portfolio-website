@@ -218,7 +218,14 @@ type Project = {
   features: { title: string; description: string }[];
   results: string[];
   cover: { variant: CoverVariant; from: string; to: string; image?: string; imageAlt?: string };
+  gallery?: ProjectShot[];     // extra screenshots; missing = "A closer look" section hidden
   featured: boolean;
+};
+
+type ProjectShot = {
+  src: string;                 // desktop 1600×1000, phone 780×1688
+  alt: string; caption?: string;
+  device?: "desktop" | "phone"; // default "desktop"
 };
 
 type TeamMember = {
@@ -489,6 +496,14 @@ Data files:
     "Built with" stack pills appear only when `stack` isn't empty.
   - Right: "The challenge" · "What we built" (solution text plus spotlight feature cards in a 2-column grid) · the project's
     testimonial, if any · "Outcome" (checklist).
+- "A closer look" (only when `gallery` is set): a section heading with eyebrow "Screens", title "A closer look."
+  and, when `liveUrl` is set, the muted continuation "Straight from {domain}.". Desktop shots sit in a 2-column grid
+  of browser frames (a thin bar with three grey dots and the domain in a small pill, then the 16:10 image,
+  object-top); with an odd number, the first spans both columns. Each rises in on scroll with a light stagger and
+  has its caption below in small muted text. Phone shots follow in one rounded panel filled with the project's
+  135° cover gradient: a row of phone frames (390:844, a thin near-black bezel, rounded corners, a deep soft
+  shadow), the middle of three raised slightly on wider screens, captions centred underneath in dark text. The
+  phones settle into place one after another when the panel is revealed.
 - A "Next project" link to the next project, wrapping round to the first.
 - CTA titled "Need something similar?"
 - `generateMetadata`: title "{name} — {category}", description = summary. Unknown slugs → `notFound()`.
@@ -716,6 +731,9 @@ Maintenance & support ✦ Built, launched & maintained
 Leave `stack: []` and `year` empty with TODO comments. Do not guess the technologies.
 
 **1. Apparel 60** — slug `apparel-60` · category "E-commerce" · cover `store`, `#f97362 → #f6b35c` · featured
+- Screenshots of the live store (if the owners supply them): cover `apparel-60.jpg` (the "Just Arrived" home banner)
+  and a `gallery` of three desktop shots (product page, catalogue with filters, Best Sellers row) and three phone
+  shots (home, Trending, Women's collection), with alt text describing each screen.
 - Tagline: "A complete online store for a clothing brand."
 - Summary: "A production e-commerce platform for Apparel 60, covering catalogue, cart, checkout and order management.
   Live at apparel60.co.in."
@@ -860,7 +878,8 @@ sides and running off the bottom edge. Inside the window, draw a simple mock UI 
 - `dashboard`: three stat cards above five table rows with status pills
 - `chat`: five alternating chat bubbles, with the user's bubbles in the project colour
 
-When `cover.image` is set, show it with `next/image` (fill, object-cover) instead.
+When `cover.image` is set, keep the gradient and the window (dots and URL bar), and show the screenshot inside the
+window below the bar with `next/image` (fill, object-cover, object-top) in place of the mock UI.
 
 ### Light/dark toggle (playful)
 
@@ -1119,7 +1138,7 @@ portfolio/
 ├── CONTENT_CHECKLIST.md    everything the partners still need to supply, prioritised 🔴/🟡/⚪
 ├── .env.example            NEXT_PUBLIC_SITE_URL, RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL
 ├── .gitignore              ignore .env* but keep !.env.example
-├── public/images/projects/ README.txt: screenshots should be 1600×1000, named after the slug
+├── public/images/projects/ README.txt: screenshots should be 1600×1000 (phones 780×1688), named after the slug
 ├── public/images/team/     README.txt: 4:5 portraits (face in the upper third), square avatar crops, timeline photos
 └── src/ …                  as described above
 ```

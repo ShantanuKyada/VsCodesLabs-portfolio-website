@@ -75,7 +75,8 @@ For **every** project → `projects.ts`, screenshots in `public/images/projects/
 - [ ] 🔴 **Client permission** to show the name, logo and screenshots
 - [ ] 🔴 **Tech stack actually used** (the "Built with" section stays hidden until filled)
 - [ ] 🔴 **Check the features listed.** They're written from your one-line descriptions, so fix anything inaccurate
-- [ ] 🟡 **3–5 screenshots**, 1600×1000 (desktop) plus 1–2 mobile; blur any real customer data
+- [ ] 🟡 **3–5 screenshots**, 1600×1000 (desktop) plus 1–3 mobile (780×1688); blur any real customer data.
+  The first is `cover.image`; the rest go in `gallery` (see the README). Apparel 60: done, from the live store
 - [ ] 🟡 **Year** and **your exact role** (design? backend? hosting? maintenance?)
 - [ ] 🟡 **Results, with numbers if possible**: orders processed, businesses onboarded, hours saved, uptime, page speed
 - [ ] 🟡 **A client quote** (name, title, company, 1–2 sentences, with permission). Add it to `src/data/testimonials.ts`.
@@ -150,5 +151,4 @@ Tell us which of these you want:
 - **Book a call** button with Calendly / Cal.com embedded on the contact page
 - **Blog / insights** section for SEO
 - **Pricing** page or packages
-- **Screenshot gallery** on each case study
 - **Hindi / Gujarati** language versions

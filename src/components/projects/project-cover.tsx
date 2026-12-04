@@ -3,8 +3,8 @@ import type { CoverVariant, Project } from "@/types/content";
 import { cn } from "@/lib/utils";
 
 /**
- * Project visual. Shows `cover.image` when you add a screenshot,
- * otherwise a drawn "app window" in the project's colours.
+ * Project visual: a browser window on the project's colours, rising from the bottom edge. Inside it is the
+ * screenshot from `cover.image` when there is one, otherwise a drawn mock UI in the project's colours.
  */
 export function ProjectCover({
   project,
@@ -24,34 +24,35 @@ export function ProjectCover({
       className={cn("relative aspect-[16/10] overflow-hidden rounded-2xl", className)}
       style={{ background: `linear-gradient(135deg, ${cover.from}, ${cover.to})` }}
     >
-      {cover.image ? (
-        <Image
-          src={cover.image}
-          alt={cover.imageAlt ?? `${project.name} screenshot`}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-[7%] top-[9%] bottom-0 origin-bottom overflow-hidden rounded-t-xl bg-white/95 shadow-2xl shadow-black/20 transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
-        >
-          <div className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2.5">
-            <span className="size-2 rounded-full bg-black/10" />
-            <span className="size-2 rounded-full bg-black/10" />
-            <span className="size-2 rounded-full bg-black/10" />
-            <span className="ml-3 h-2 w-1/3 rounded-full bg-black/5" />
+      <div className="absolute inset-x-[7%] top-[9%] bottom-0 flex origin-bottom flex-col overflow-hidden rounded-t-xl bg-white/95 shadow-2xl shadow-black/20 transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]">
+        <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2.5">
+          <span className="size-2 rounded-full bg-black/10" />
+          <span className="size-2 rounded-full bg-black/10" />
+          <span className="size-2 rounded-full bg-black/10" />
+          <span className="ml-3 h-2 w-1/3 rounded-full bg-black/5" />
+        </div>
+        {cover.image ? (
+          <div className="relative flex-1 bg-white">
+            <Image
+              src={cover.image}
+              alt={cover.imageAlt ?? `${project.name} screenshot`}
+              fill
+              sizes={sizes}
+              // `priority` is deprecated in Next 16; load the above-the-fold cover eagerly instead.
+              loading={priority ? "eager" : undefined}
+              fetchPriority={priority ? "high" : undefined}
+              className="object-cover object-top"
+            />
           </div>
-          <div className="p-[5%]">
+        ) : (
+          <div aria-hidden="true" className="p-[5%]">
             <p className="mb-[4%] text-[clamp(10px,1.6vw,15px)] font-semibold tracking-tight text-neutral-900">
               {project.name}
             </p>
             <Mock variant={cover.variant} color={cover.from} />
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
