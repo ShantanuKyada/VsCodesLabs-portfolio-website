@@ -172,7 +172,7 @@ reduced-motion visitors.
 | Page transitions and morphs | Every navigation; project covers and portraits morph card → page | React `<ViewTransition>` |
 | Light/dark theme reveal | Header toggle | `components/layout/theme-toggle.tsx` (View Transitions API) |
 | Plotted career chart and timeline | Profiles, About | `components/career/*` |
-| Smooth, inertial scrolling | Every page (mouse wheel/trackpad; touch stays native) | `components/motion/smooth-scroll.tsx` (Lenis, synced with GSAP) |
+| Smooth, inertial scrolling | Every page (mouse wheel/trackpad; touch stays native) | `components/motion/smooth-scroll.tsx` (Lenis `lerp: 0.2`, synced with GSAP; lower `lerp` = floatier) |
 | Pinned services wheel | Home, desktop | `components/sections/services-wheel.tsx`: service names roll through a sticky frame; the active one turns accent with its details and a project beside it. Click a name to jump to it |
 | Interactive process deck | Home, Services | `components/sections/process-stack.tsx`: the steps form a deck of cards. Click or tap the front card (or swipe it on phones) and it drops away, slips behind the deck and settles at the back while the others step forward, cycling endlessly. Arrows, dots and the step list jump around; a live region announces each step |
 | Hero mouse parallax | Home hero, desktop | `components/motion/hero-parallax.tsx`: elements with `data-depth` follow the cursor |
