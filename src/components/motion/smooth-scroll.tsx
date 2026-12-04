@@ -18,9 +18,12 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      anchors: true, // uses the page's scroll-padding-top, like native anchor jumps
+      // The page follows the wheel closely: each step settles in about a quarter of a second, so scrolling stays
+      // smooth without feeling sluggish. (A fixed `duration` here makes every wheel tick glide for that long.)
+      lerp: 0.2,
+      // Anchor links glide a little longer, since they can travel the whole page. They use the page's
+      // scroll-padding-top, like native anchor jumps.
+      anchors: { duration: 0.8, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) },
     });
 
     lenis.on("scroll", ScrollTrigger.update);

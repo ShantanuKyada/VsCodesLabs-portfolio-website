@@ -327,7 +327,9 @@ Data files:
   `text-ink/50`. The small mono eyebrow stays above. All the words rise out of a mask on scroll, the muted words
   continuing the stagger. **Every page title** (`PageHeader`) rises in word by word on load.
 - **Smooth scrolling** (Lenis) on every page, mounted once in the root layout. Mouse wheel and trackpad only
-  (touch stays native), and off for reduced motion. Anchor links glide to their target, and `scroll-padding-top:
+  (touch stays native), and off for reduced motion. Keep it responsive: `lerp: 0.2` (no fixed `duration`, which
+  makes every wheel tick glide and feels sluggish). Anchor links glide to their target over 0.8s (expo ease-out),
+  and `scroll-padding-top:
   5rem` on `<html>` keeps them below the sticky header, both with Lenis and natively.
 
 ### Home `/`
