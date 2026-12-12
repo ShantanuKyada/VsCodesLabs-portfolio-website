@@ -1,7 +1,7 @@
 # Studio portfolio website
 
 Portfolio and lead-generation site for the studio run by **Shantanu Kyada** and **Vedant Chauhan**.
-It presents your services, case studies (Apparel 60, Appointment SaaS, Diamond Polymer, MV Bot), the team,
+It presents your services, case studies (Apparel 60, AMS, Diamond Polymer, MV Bot), the team,
 and a contact form that emails enquiries to you.
 
 > **Before launch:** work through [`CONTENT_CHECKLIST.md`](./CONTENT_CHECKLIST.md). It lists every
@@ -132,6 +132,11 @@ For more screenshots, list them in the project's `gallery` (`src`, `alt`, option
 desktop shots (1600×1000) in browser frames, the first one full width when there's an odd number, and phone shots
 (780×1688, a 390×844 screen at 2×) side by side in phone frames on the project's cover colours. Without a
 `gallery` the section is hidden. Apparel 60 has a cover and a gallery taken from the live store.
+Finished images such as marketing visuals or social posts use `device: "poster"` with their `width` and `height`:
+they're shown as they are, wide ones full width and taller ones side by side. A product film goes in `video` (`src`
+under `public/videos/`, a `poster` still, `title`, `duration`, `width`, `height`). It sits at the top of the section
+behind a play button and downloads only when someone presses play, so keep it an H.264 MP4 under about 15 MB. AMS uses
+all three: the key visual as its cover, the 90-second intro film, and five visuals from its sales kit.
 
 **Adding photos:** put 4:5 portraits (at least 1000×1250, face in the upper third) in `public/images/team/` and set
 `photo` in `team.ts`. The same image is shown as a 5:4 card and, on phones, a 4:3 crop, both kept on the face. For the

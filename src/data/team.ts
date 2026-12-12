@@ -88,7 +88,7 @@ export const team: TeamMember[] = [
     headline: "Data analyst and co-founder of VSCodesLabs.",
     bio: "Has worked on every VSCodesLabs project, bringing a data analyst's eye to how products are planned and improved.",
     about: [
-      "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and Appointment SaaS.",
+      "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and AMS.",
       "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next.",
     ],
     photo: "/images/team/vedant.jpg",

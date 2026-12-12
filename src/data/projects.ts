@@ -95,42 +95,114 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    // TODO: give the product its real name and slug.
+    // Our own product, "AMS by VSCodesLabs". The slug stays "appointment-saas" so existing links keep working.
     slug: "appointment-saas",
-    name: "Appointment SaaS",
+    name: "AMS",
     category: "SaaS platform",
-    tagline: "One place for any business to manage its schedule and operations.",
+    tagline: "From hello to paid, in one smooth flow.",
     summary:
-      "A multi-business SaaS platform where any business can manage appointments, staff schedules and day-to-day operations from a single dashboard.",
-    industry: "Service businesses (any sector)",
-    role: "Product design & full-stack development",
+      "Our own product: bookings, walk-ins, bills and udhaar khata in one place, for every branch, on the desk computer and every phone. Built for salons first, and for any business that runs on appointments.",
+    industry: "Salons, clinics and other appointment businesses",
+    role: "Product, design, development & brand",
     services: ["saas", "web"],
     team: ["shantanu-kyada", "vedant-chauhan"],
-    stack: [],
+    stack: [], // TODO: the technologies AMS is built with.
     challenge:
-      "Service businesses juggle bookings across phone calls, messages and paper diaries, which leads to double bookings, missed appointments and no clear view of the day.",
+      "Most salons run on a register, a WhatsApp group and the receptionist's memory. That's where no-shows, clashing bookings, udhaar that never comes back and staff disputes start, and an owner who isn't at the counter can't see any of it.",
     solution:
-      "We built a SaaS platform any business can sign up for and set up for itself: services, staff, working hours and bookings, all run from one dashboard.",
+      "We designed, built and branded AMS: one system for the front desk, billing, the team and the owner, in the browser on the desk computer and every phone, with nothing to install. Bookings can't clash, walk-ins get a fair queue, every rupee owed sits on the customer's khata with a limit, and owners see every branch side by side. Each business can use its own logo and colours, and the wording adapts for clinics, law firms and consultancies.",
     features: [
       {
-        title: "Online booking",
-        description: "Customers pick a service and an open slot; the calendar updates instantly.",
+        title: "Booking in under a minute",
+        description:
+          "Several services back to back, the usual stylist suggested, and only times that are really free. Two bookings can never clash for the same stylist.",
       },
       {
-        title: "Staff & schedule management",
-        description: "Working hours, breaks and appointments for every team member.",
+        title: "Walk-ins with a fair queue",
+        description:
+          "Queue numbers, waiting times, and who is free now and until when. Start now, or give the next free time with the stylist they want.",
       },
       {
-        title: "Multi-business",
-        description: "Each business gets its own workspace, settings and data on the same platform.",
+        title: "Bills and udhaar khata",
+        description:
+          "GST bills with offers applied automatically, and cash, UPI and card on one bill. Pay later with a credit limit per customer, on a khata whose entries are never edited.",
       },
       {
-        title: "Business dashboard",
-        description: "Today's schedule and key activity at a glance.",
+        title: "Reminders on WhatsApp",
+        description:
+          "Confirmations, visit reminders and polite payment reminders in any language, once the salon connects its number. Customers move or cancel from a private link, with no app or account.",
+      },
+      {
+        title: "The team on their phones",
+        description:
+          "Each stylist sees their own day and asks for leave or a reschedule there. Commission is worked out from the bills the same way every time.",
+      },
+      {
+        title: "Every branch, side by side",
+        description:
+          "An owner dashboard, 24 reports with Excel download and an activity log. Branch staff see only their own branch's bookings, bills and cash.",
       },
     ],
-    results: ["Built to serve any business type from one codebase"],
-    cover: { variant: "calendar", from: "#5b7cfa", to: "#8f6cf0" },
+    results: [
+      "Every page checked for all five roles on desktop and phone, with 113 automated browser tests run before every change",
+      "Launch kit ready for salon owners: a 90-second intro film, social posts and a brand identity",
+    ],
+    cover: {
+      variant: "calendar",
+      from: "#6d28d9",
+      to: "#a78bfa",
+      image: "/images/projects/ams.webp",
+      imageAlt:
+        "AMS key visual: the tagline “From hello to paid, in one smooth flow.” beside the owner dashboard on a desktop and two phones",
+    },
+    // From the AMS sales kit (December 2026).
+    video: {
+      src: "/videos/ams-intro.mp4",
+      poster: "/images/projects/ams-intro-poster.webp",
+      title: "AMS intro film",
+      duration: "1:30",
+      caption: "The 90-second intro film: the problem, the product, who it's for and what it covers. No sound.",
+      width: 1920,
+      height: 1080,
+    },
+    gallery: [
+      {
+        src: "/images/projects/ams-every-phone.webp",
+        alt: "AMS on six phones, one per role: the owner's dashboard, the front desk's day and walk-in queue, udhaar and dues, a team member's day, and the customer's own booking link",
+        caption: "One system on every phone in the business, from the owner to the customer.",
+        device: "poster",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        src: "/images/projects/ams-front-desk.webp",
+        alt: "“Book in a few taps. Walk-ins get a fair queue.” A booking time picker beside the walk-in queue on a phone",
+        device: "poster",
+        width: 1080,
+        height: 1350,
+      },
+      {
+        src: "/images/projects/ams-billing-udhaar.webp",
+        alt: "“Bill in seconds. Collect every rupee.” Pending payments by age, a ₹1,705 bill split across UPI and cash, and a WhatsApp payment reminder",
+        device: "poster",
+        width: 1080,
+        height: 1350,
+      },
+      {
+        src: "/images/projects/ams-reminders.webp",
+        alt: "“Reminders on WhatsApp. Changes from their own link.” A WhatsApp booking confirmation beside the customer's booking page",
+        device: "poster",
+        width: 1080,
+        height: 1350,
+      },
+      {
+        src: "/images/projects/ams-make-it-yours.webp",
+        alt: "“Your logo, your colours, your words.” The dashboard in violet, teal, rose and dark themes, with wording for salons, clinics, law firms and consultancies",
+        device: "poster",
+        width: 1080,
+        height: 1350,
+      },
+    ],
     featured: true,
   },
   {

@@ -212,7 +212,7 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
         </div>
       </Container>
 
-      {project.gallery && project.gallery.length > 0 && (
+      {(project.video || (project.gallery && project.gallery.length > 0)) && (
         <Container>
           <ProjectGallery project={project} />
         </Container>
