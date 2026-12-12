@@ -3,29 +3,47 @@ import type { Project, ProjectShot } from "@/types/content";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { cn, displayUrl } from "@/lib/utils";
+import { ProjectVideoPlayer } from "./project-video";
 
 /**
- * "A closer look": the project's extra screenshots (`gallery` in projects.ts). Desktop shots sit in browser frames,
- * the first one full width; phone shots stand in a row of phone frames on the project's cover colours.
+ * "A closer look": the project's film (`video`) and extra screenshots (`gallery` in projects.ts), in this order:
+ * - the film, full width, behind a poster and a play button;
+ * - desktop shots in browser frames, the first one full width when there's an odd number;
+ * - posters (finished images) as they are: wide ones full width, taller ones side by side;
+ * - phone shots in a row of phone frames on the project's cover colours.
  */
 export function ProjectGallery({ project }: { project: Project }) {
   const shots = project.gallery ?? [];
-  if (shots.length === 0) return null;
+  const { video } = project;
+  if (shots.length === 0 && !video) return null;
 
-  const desktop = shots.filter((shot) => shot.device !== "phone");
+  const desktop = shots.filter((shot) => !shot.device || shot.device === "desktop");
+  const posters = shots.filter((shot) => shot.device === "poster");
+  const widePosters = posters.filter((shot) => aspect(shot) >= 1.2);
+  const tallPosters = posters.filter((shot) => aspect(shot) < 1.2);
   const phones = shots.filter((shot) => shot.device === "phone");
   const host = project.liveUrl ? displayUrl(project.liveUrl) : undefined;
+  // Space between the groups that are present.
+  let groups = 0;
+  const gap = () => (groups++ > 0 ? "mt-10" : undefined);
 
   return (
     <section className="pb-20">
       <SectionHeading
-        eyebrow="Screens"
+        eyebrow={video ? "Film & screens" : "Screens"}
         title="A closer look."
-        titleMuted={host ? `Straight from ${host}.` : undefined}
+        titleMuted={host ? `Straight from ${host}.` : video ? "See it in action." : undefined}
       />
 
+      {video && (
+        <Reveal as="figure" className={gap()}>
+          <ProjectVideoPlayer video={video} />
+          {video.caption && <figcaption className="mt-3 text-sm text-muted">{video.caption}</figcaption>}
+        </Reveal>
+      )}
+
       {desktop.length > 0 && (
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+        <div className={cn("grid gap-x-6 gap-y-10 sm:grid-cols-2", gap())}>
           {desktop.map((shot, i) => (
             <Reveal
               as="figure"
@@ -40,13 +58,34 @@ export function ProjectGallery({ project }: { project: Project }) {
         </div>
       )}
 
+      {widePosters.map((shot) => (
+        <Reveal as="figure" key={shot.src} className={gap()}>
+          <Poster shot={shot} sizes="(min-width: 1152px) 1152px, 100vw" />
+          {shot.caption && <figcaption className="mt-3 text-sm text-muted">{shot.caption}</figcaption>}
+        </Reveal>
+      ))}
+
+      {tallPosters.length > 0 && (
+        <div
+          className={cn(
+            "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6",
+            tallPosters.length % 3 === 0 ? "lg:grid-cols-3" : tallPosters.length % 4 === 0 && "lg:grid-cols-4",
+            gap(),
+          )}
+        >
+          {tallPosters.map((shot, i) => (
+            <Reveal as="figure" key={shot.src} delay={(i % 4) * 80}>
+              <Poster shot={shot} sizes="(min-width: 1024px) 280px, 50vw" />
+              {shot.caption && <figcaption className="mt-3 text-sm text-muted">{shot.caption}</figcaption>}
+            </Reveal>
+          ))}
+        </div>
+      )}
+
       {phones.length > 0 && (
         <Reveal
           variant="fade"
-          className={cn(
-            "overflow-hidden rounded-3xl px-4 pt-8 pb-6 sm:px-12 sm:pt-16 sm:pb-12",
-            desktop.length > 0 && "mt-10",
-          )}
+          className={cn("overflow-hidden rounded-3xl px-4 pt-8 pb-6 sm:px-12 sm:pt-16 sm:pb-12", gap())}
           style={{ background: `linear-gradient(135deg, ${project.cover.from}, ${project.cover.to})` }}
         >
           <div
@@ -112,6 +151,21 @@ function PhoneFrame({ shot, count }: { shot: ProjectShot; count: number }) {
         sizes={`(min-width: 1024px) ${Math.round(900 / count)}px, ${Math.round(90 / count)}vw`}
         className="object-cover object-top"
       />
+    </div>
+  );
+}
+
+function aspect(shot: ProjectShot) {
+  return shot.width && shot.height ? shot.width / shot.height : 16 / 10;
+}
+
+function Poster({ shot, sizes }: { shot: ProjectShot; sizes: string }) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-black/5"
+      style={{ aspectRatio: `${shot.width ?? 16} / ${shot.height ?? 10}` }}
+    >
+      <Image src={shot.src} alt={shot.alt} fill sizes={sizes} className="object-cover" />
     </div>
   );
 }

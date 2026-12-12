@@ -70,6 +70,8 @@ export type Project = {
   };
   /** Extra screenshots, shown in the "A closer look" gallery near the end of the case study. Leave out to hide it. */
   gallery?: ProjectShot[];
+  /** A product film, shown at the top of the "A closer look" gallery with a play button. */
+  video?: ProjectVideo;
   featured: boolean;
 };
 
@@ -83,8 +85,30 @@ export type ProjectShot = {
   alt: string;
   /** Optional short caption, shown under the screenshot. */
   caption?: string;
-  /** "desktop" (the default) is shown in a browser frame; "phone" in a phone frame on the cover colours. */
-  device?: "desktop" | "phone";
+  /**
+   * "desktop" (the default) is shown in a browser frame; "phone" in a phone frame on the cover colours;
+   * "poster" is a finished image (a marketing visual, a social post) shown as it is, at its own `width` × `height`.
+   * Wide posters span the full width; taller ones sit side by side.
+   */
+  device?: "desktop" | "phone" | "poster";
+  /** Pixel size of a "poster", for its aspect ratio. */
+  width?: number;
+  height?: number;
+};
+
+export type ProjectVideo = {
+  /** Path in /public, e.g. "/videos/ams-intro.mp4". H.264 MP4, ideally under 15 MB. */
+  src: string;
+  /** Still shown until the visitor presses play, e.g. "/images/projects/ams-intro-poster.webp". */
+  poster: string;
+  /** What the film is, e.g. "AMS intro film". Used as its accessible name and on the play button. */
+  title: string;
+  /** Length shown on the play button, e.g. "1:30". */
+  duration?: string;
+  /** Optional short caption, shown under the film. */
+  caption?: string;
+  width: number;
+  height: number;
 };
 
 export type TeamMember = {

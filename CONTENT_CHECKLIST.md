@@ -87,7 +87,7 @@ Project-specific questions:
 | Project | What's missing |
 | --- | --- |
 | **Apparel 60** | Stack, launch year, payment gateway used, anything notable you built (size guides, COD, coupons, admin features) |
-| **Appointment SaaS** | 🔴 **Product name** and whether it's live; public URL or demo link; who uses it (salons, clinics…?); how many businesses are on it; pricing/subscription model |
+| **AMS** (slug `appointment-saas`) | Named, written up from the December 2026 sales kit, with its film and visuals. Still missing: the tech stack; a public link once it has its own domain and paid hosting (the current demo isn't ready to link); how many salons use it, once pilots start |
 | **Diamond Polymer** | 🔴 Permission to name the client; is it web, desktop or mobile; modules beyond inventory → production → shipments (billing? GST invoices? reports?) |
 | **MV Bot** | 🔴 **What it does and for whom**; where it runs (website, WhatsApp, Telegram…); what AI/model it uses; what "MV" stands for; demo link if possible |
 

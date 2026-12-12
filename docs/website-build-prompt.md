@@ -93,7 +93,7 @@ partners:
     headline: "Data analyst and co-founder of VSCodesLabs."
     bio: "Has worked on every VSCodesLabs project, bringing a data analyst's eye to how products are planned and improved."
     about:
-      - "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and Appointment SaaS."
+      - "I work as a Data Analyst at Inkey IT Solutions, and in 2025 I co-founded VSCodesLabs with Shantanu. I've worked on every project we've delivered, including Apparel 60, Diamond Polymer and AMS."
       - "My data background shapes how I look at a product after launch: what people actually use, where they get stuck, and what's worth improving next."
     photo: "/images/team/vedant.jpg"          # 4:5 portrait, 1024×1280, face in the upper third (supplied separately)
     avatar: "/images/team/vedant-avatar.jpg"  # square head-and-shoulders crop, 384×384, for small round avatars
@@ -132,7 +132,7 @@ The site must:
 
 - Explain what the studio sells: e-commerce, SaaS products, custom business software, AI chatbots, websites
   and long-term maintenance.
-- Prove it with four real case studies: **Apparel 60**, **Appointment SaaS**, **Diamond Polymer**, **MV Bot**.
+- Prove it with four real case studies: **Apparel 60**, **AMS** (the studio's own appointment platform), **Diamond Polymer**, **MV Bot**.
 - Mention that the studio has also delivered and maintained many other live projects using a wide range of tools.
 - Turn visitors into enquiries through **full Hire pages** (one for the studio and one per partner), a contact
   form, email links and a floating WhatsApp button.
@@ -218,14 +218,22 @@ type Project = {
   features: { title: string; description: string }[];
   results: string[];
   cover: { variant: CoverVariant; from: string; to: string; image?: string; imageAlt?: string };
-  gallery?: ProjectShot[];     // extra screenshots; missing = "A closer look" section hidden
+  gallery?: ProjectShot[];     // extra screenshots; missing (and no video) = "A closer look" section hidden
+  video?: ProjectVideo;        // a product film at the top of "A closer look"
   featured: boolean;
 };
 
 type ProjectShot = {
   src: string;                 // desktop 1600×1000, phone 780×1688
   alt: string; caption?: string;
-  device?: "desktop" | "phone"; // default "desktop"
+  device?: "desktop" | "phone" | "poster"; // default "desktop"; "poster" = a finished image shown as it is
+  width?: number; height?: number;          // a poster's pixel size, for its aspect ratio
+};
+
+type ProjectVideo = {
+  src: string;                 // /videos/…mp4, H.264, under ~15 MB
+  poster: string; title: string; duration?: string; caption?: string;
+  width: number; height: number;
 };
 
 type TeamMember = {
@@ -498,14 +506,20 @@ Data files:
     "Built with" stack pills appear only when `stack` isn't empty.
   - Right: "The challenge" · "What we built" (solution text plus spotlight feature cards in a 2-column grid) · the project's
     testimonial, if any · "Outcome" (checklist).
-- "A closer look" (only when `gallery` is set): a section heading with eyebrow "Screens", title "A closer look."
-  and, when `liveUrl` is set, the muted continuation "Straight from {domain}.". Desktop shots sit in a 2-column grid
+- "A closer look" (only when `gallery` or `video` is set): a section heading with eyebrow "Screens" ("Film & screens"
+  with a video), title "A closer look." and, when `liveUrl` is set, the muted continuation "Straight from {domain}."
+  (otherwise "See it in action." with a video). A `video` comes first, full width in a rounded frame: its poster (a
+  lazy `next/image`) under a dark pill button with a white play disc, "Watch the film" and the duration. Pressing it
+  swaps in the `<video>` (preload none, muted, playsInline) with native controls and starts it; it never autoplays.
+  Desktop shots sit in a 2-column grid
   of browser frames (a thin bar with three grey dots and the domain in a small pill, then the 16:10 image,
   object-top); with an odd number, the first spans both columns. Each rises in on scroll with a light stagger and
   has its caption below in small muted text. Phone shots follow in one rounded panel filled with the project's
   135° cover gradient: a row of phone frames (390:844, a thin near-black bezel, rounded corners, a deep soft
   shadow), the middle of three raised slightly on wider screens, captions centred underneath in dark text. The
-  phones settle into place one after another when the panel is revealed.
+  phones settle into place one after another when the panel is revealed. Posters (`device: "poster"`) come before
+  the phones, shown as they are with a border and soft shadow at their own aspect ratio: wide ones (3:2 and wider)
+  full width, taller ones in a grid of two (four or three per row on large screens).
 - A "Next project" link to the next project, wrapping round to the first.
 - CTA titled "Need something similar?"
 - `generateMetadata`: title "{name} — {category}", description = summary. Unknown slugs → `notFound()`.
@@ -750,19 +764,27 @@ Leave `stack: []` and `year` empty with TODO comments. Do not guess the technolo
   customer details in one dashboard) · Ongoing maintenance (updates, fixes and new features after launch).
 - Results: "Live in production at apparel60.co.in" · "Maintained by us since launch"
 
-**2. Appointment SaaS** — slug `appointment-saas` (TODO: real product name) · category "SaaS platform" · cover
-`calendar`, `#5b7cfa → #8f6cf0` · featured
-- Tagline: "One place for any business to manage its schedule and operations."
-- Summary: "A multi-business SaaS platform where any business can manage appointments, staff schedules and
-  day-to-day operations from a single dashboard."
-- Industry: Service businesses (any sector) · Role: Product design & full-stack development · Services: saas, web
-- Challenge: "Service businesses juggle bookings across phone calls, messages and paper diaries, which leads to double
-  bookings, missed appointments and no clear view of the day."
-- Solution: "We built a SaaS platform any business can sign up for and set up for itself: services, staff,
-  working hours and bookings, all run from one dashboard."
-- Features: Online booking · Staff & schedule management · Multi-business (own workspace, settings and data per
-  business) · Business dashboard.
-- Results: "Built to serve any business type from one codebase"
+**2. AMS** — the studio's own product, "AMS by VSCodesLabs" · slug `appointment-saas` (kept for existing links) ·
+category "SaaS platform" · cover `calendar`, `#6d28d9 → #a78bfa` · featured
+- Tagline: "From hello to paid, in one smooth flow."
+- Summary: "Our own product: bookings, walk-ins, bills and udhaar khata in one place, for every branch, on the desk
+  computer and every phone. Built for salons first, and for any business that runs on appointments."
+- Industry: Salons, clinics and other appointment businesses · Role: Product, design, development & brand ·
+  Services: saas, web
+- Challenge: "Most salons run on a register, a WhatsApp group and the receptionist's memory. That's where no-shows,
+  clashing bookings, udhaar that never comes back and staff disputes start, and an owner who isn't at the counter
+  can't see any of it."
+- Solution: "We designed, built and branded AMS: one system for the front desk, billing, the team and the owner, in
+  the browser on the desk computer and every phone, with nothing to install. Bookings can't clash, walk-ins get a fair
+  queue, every rupee owed sits on the customer's khata with a limit, and owners see every branch side by side. Each
+  business can use its own logo and colours, and the wording adapts for clinics, law firms and consultancies."
+- Features: Booking in under a minute · Walk-ins with a fair queue · Bills and udhaar khata · Reminders on WhatsApp
+  (once the salon connects its number) · The team on their phones · Every branch, side by side.
+- Results: "Every page checked for all five roles on desktop and phone, with 113 automated browser tests run before
+  every change" · "Launch kit ready for salon owners: a 90-second intro film, social posts and a brand identity"
+- Media (if the owners supply them, from the AMS sales kit): cover `ams.webp` (the key visual on a 16:10 canvas),
+  `video` = the 90-second intro film (no sound) with its poster, and a `gallery` of posters: "AMS on every phone" (wide)
+  and four 4:5 carousel slides (front desk, billing and udhaar, reminders, make it yours). Stack left empty (TODO).
 
 **3. Diamond Polymer** — slug `diamond-polymer` · category "Factory management" · cover `dashboard`,
 `#18a38a → #3cc6c0` · confidential · featured
@@ -1153,7 +1175,7 @@ portfolio/
   for the B.Tech, certifications, freelance work, the studio's start date).
 - For each project: client permission, real tech stack, feature check, screenshots, year/role, measurable results, a client quote.
 - Project-specific questions:
-  - Appointment SaaS: product name and live link.
+  - AMS: the tech stack, and a public link once it has its own domain.
   - Diamond Polymer: permission to name the client, and the full module list.
   - MV Bot: purpose, platform, AI model, demo.
 - The "other work" list, the real tech stack, the "Why us" numbers, the Hire-page terms (engagement models and
