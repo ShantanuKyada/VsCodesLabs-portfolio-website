@@ -41,11 +41,19 @@ export const team: TeamMember[] = [
     ],
     career: [
       {
+        kind: "founder",
+        title: "Co-founder",
+        organization: "VSCodesLabs",
+        // The year Shantanu and Vedant co-founded the studio (Vedant's entry and story say 2025).
+        start: "2025",
+        // Every studio project so far. Studio projects sit here, not under the GNWebSoft roles.
+        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot", "wissenstecknik"],
+      },
+      {
         kind: "work",
         title: "Product Manager",
         organization: "GNWebSoft Pvt. Ltd.",
         start: "2026",
-        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "wissenstecknik"],
         // Shown as polaroids beside this role. Add a `caption` (e.g. "Weekend ride") if you like.
         photos: [
           {
@@ -66,7 +74,6 @@ export const team: TeamMember[] = [
         organization: "GNWebSoft Pvt. Ltd.",
         start: "2024",
         end: "2026",
-        projects: ["mv-bot"],
       },
     ],
     languages: [], // TODO: e.g. ["English", "Hindi", "Gujarati"]

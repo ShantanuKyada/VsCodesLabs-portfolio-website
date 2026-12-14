@@ -236,7 +236,13 @@ An entry looks like this:
   organization: "GNWebSoft Pvt. Ltd.",
   start: "2026",                    // "YYYY" or "YYYY-MM"
   // end: "2027",                   // leave out while it's ongoing ("Present")
-  projects: ["apparel-60", "diamond-polymer", "appointment-saas"], // case-study slugs
+}
+{
+  kind: "founder",
+  title: "Co-founder",
+  organization: "VSCodesLabs",
+  start: "2025",
+  projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot", "wissenstecknik"], // case-study slugs
 }
 { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true } // a single date
 ```
@@ -244,7 +250,8 @@ An entry looks like this:
 **Photos:** add `photos: [{ src, alt, caption? }]` to an entry and they appear beside it in the timeline
 as tilted polaroids (under the card on phones), never in the chart. Use 4:5 crops in `public/images/team/`, and
 strip location data from phone photos first: iPhone HEIC files usually carry GPS coordinates. Shantanu's two
-photos are attached to his current role, and Vedant's to his Co-founder · VSCodesLabs entry.
+photos are attached to his current role, and Vedant's to his Co-founder · VSCodesLabs entry. Studio projects
+(`projects`) go on each partner's Co-founder · VSCodesLabs entry, not on their jobs at GNWebSoft or Inkey IT Solutions.
 
 Milestones and certifications are always single dates; set `point: true` for anything else that is one (like a
 graduation year with no start year). Entries marked `sample: true` are placeholders: visible (with a "Sample"
