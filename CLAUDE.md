@@ -4,7 +4,7 @@
 
 The website of **VSCodesLabs**, a two-partner software studio run by **Shantanu Kyada** and **Vedant Chauhan**.
 It sells their services (e-commerce, SaaS, custom business software, AI chatbots, websites, maintenance), shows
-their case studies (Apparel 60, AMS, Diamond Polymer, MV Bot) and builds trust in the two founders
+their case studies (Apparel 60, AMS, Diamond Polymer, MV Bot, and the WissensTecknik website concept) and builds trust in the two founders
 (profile pages, career timelines, a Hire page per partner). The site is complete and working; what's left is mostly
 real content and launch setup, tracked in `CONTENT_CHECKLIST.md`.
 

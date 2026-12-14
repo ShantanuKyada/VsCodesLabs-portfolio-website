@@ -280,6 +280,121 @@ export const projects: Project[] = [
     cover: { variant: "chat", from: "#2f3440", to: "#59617a" },
     featured: true,
   },
+  {
+    // A concept site, built to show the interaction design and motion we can ship. Its people, stories, partner
+    // companies and figures are all illustrative (its footer says so), so none of them are claimed here.
+    // Source: github.com/vedant-chauhan/Demo_WissensTecknik. Not featured: the home page's "Work" section is for
+    // products running for real businesses.
+    slug: "wissenstecknik",
+    name: "WissensTecknik",
+    category: "Website concept",
+    tagline: "A careers site for a tech-training brand, with something to play with on every page.",
+    summary:
+      "A front-end concept for an ed-tech careers brand: six pages, a page for every program and lead capture throughout, built to show the interaction design and motion we can ship. Its people and figures are illustrative.",
+    industry: "Education & career training (concept)",
+    liveUrl: "https://wissenstecknik.vercel.app",
+    year: "2026",
+    role: "Design, motion & front-end development",
+    services: ["web"],
+    team: ["vedant-chauhan"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Lenis", "Framer Motion", "Matter.js", "WebGL"],
+    challenge:
+      "A training brand's website has two jobs: earn a visitor's trust quickly, and turn their curiosity into a callback request. We wanted to show a site that does both with a character of its own, rather than another grid of course cards.",
+    solution:
+      "We designed an editorial system (cream paper and ink bands, a giant display face, one italic serif word per headline, mono labels) and a small motion library on GSAP, Lenis, Framer Motion, Matter.js and a WebGL shader. Each of the six pages has something to touch, every program opens at its own shareable address, and one short lead form handles callbacks, demo classes, syllabus downloads and seat reservations. With reduced motion, every effect rests in a still state and no content waits for an animation.",
+    features: [
+      {
+        title: "A hero you can touch",
+        description:
+          "A WebGL liquid field in the brand colours bends around the cursor and ripples on click, while the headline cycles Learn. Build. Get hired. and its letters thin out near the pointer.",
+      },
+      {
+        title: "Programs, browsed three ways",
+        description:
+          "Filter by category, level or search, then browse as a grid, a list or a 3D orbit. Each card shows the monthly EMI, total fee, next cohort and seats left.",
+      },
+      {
+        title: "A page for every program",
+        description:
+          "The card's cover morphs into a full program page at its own address, with the curriculum, a cohort picker, fees, and reserve, syllabus and counsellor actions.",
+      },
+      {
+        title: "One short lead form",
+        description:
+          "Callbacks, demo classes, syllabus downloads (a PDF made in the browser) and seat reservations ask only for a name and an Indian mobile number, with WhatsApp as the alternative.",
+      },
+      {
+        title: "Physics and play",
+        description:
+          "Tool pills to throw around, SAY HELLO letters that fall into place on Contact, a before-and-after salary chart, a compare slider and a story card that writes your name.",
+      },
+      {
+        title: "Ready to share",
+        description:
+          "A build step gives every program its own link preview on WhatsApp, LinkedIn and X, and the static build runs on any host, deep links included.",
+      },
+    ],
+    results: [
+      "Live as a public demo at wissenstecknik.vercel.app",
+      "Checked on phones at 360 and 412 px and on desktops from 1024 to 1920 px, with a still state for every effect under reduced motion",
+      "Ready for a real CRM: every form sends its lead through one function",
+    ],
+    cover: {
+      variant: "dashboard",
+      from: "#3d5bff",
+      to: "#2ee6a6",
+      image: "/images/projects/wissenstecknik.webp",
+      imageAlt:
+        "WissensTecknik home page: the word “Learn.” in huge type over a deep blue liquid field, with Explore programs and Free callback buttons",
+    },
+    // Screenshots of the live demo (December 2026), shown in the case study's "A closer look" gallery.
+    gallery: [
+      {
+        src: "/images/projects/wissenstecknik-why-us.webp",
+        alt: "Why us page: “Not another course.” with “course” struck through in red and “a career engine.” written in beside it",
+        caption: "Why us, where the strike-through makes the point.",
+      },
+      {
+        src: "/images/projects/wissenstecknik-programs.webp",
+        alt: "Courses page: category pills, level, search and Grid, List and Orbit views above cards for Full Stack Web Development, Data Science with AI and UI/UX Design",
+        caption: "Twelve programs, with filters and three ways to browse.",
+      },
+      {
+        src: "/images/projects/wissenstecknik-program.webp",
+        alt: "Full Stack Web Development program page: the curriculum open on Web Foundations beside a cohort picker, the ₹89,999 fee and Reserve my seat",
+        caption: "Each program at its own address, with curriculum, cohorts and fees.",
+      },
+      {
+        src: "/images/projects/wissenstecknik-journey.webp",
+        alt: "Home page journey at step 03, “Show up live.”: a mock live class sharing a code screen, between steps 02 and 04",
+        caption: "The six-step journey scrolls sideways, each step with a small working UI.",
+      },
+      {
+        src: "/images/projects/wissenstecknik-stories.webp",
+        alt: "Stories page: “Before. After.” with three headline figures and a chart of each learner's salary before and after",
+        caption: "A sortable before-and-after chart. Every figure on the site is illustrative.",
+      },
+      {
+        src: "/images/projects/wissenstecknik-phone-programs.webp",
+        alt: "WissensTecknik on a phone: “Pick your next chapter.” with 12 programs and category chips",
+        caption: "Programs",
+        device: "phone",
+      },
+      {
+        src: "/images/projects/wissenstecknik-phone-program.webp",
+        alt: "WissensTecknik on a phone: the Full Stack Web Development program page with its duration, weekly hours and format",
+        caption: "Program page",
+        device: "phone",
+      },
+      {
+        src: "/images/projects/wissenstecknik-phone-contact.webp",
+        alt: "WissensTecknik on a phone: the Contact page with colourful SAY HELLO letters piled at the bottom of the screen",
+        caption: "Throwable letters",
+        device: "phone",
+      },
+    ],
+    featured: false,
+  },
 ];
 
 export function getProject(slug: string) {

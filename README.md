@@ -1,7 +1,7 @@
 # Studio portfolio website
 
 Portfolio and lead-generation site for the studio run by **Shantanu Kyada** and **Vedant Chauhan**.
-It presents your services, case studies (Apparel 60, AMS, Diamond Polymer, MV Bot), the team,
+It presents your services, case studies (Apparel 60, AMS, Diamond Polymer, MV Bot, and the WissensTecknik website concept), the team,
 and a contact form that emails enquiries to you.
 
 > **Before launch:** work through [`CONTENT_CHECKLIST.md`](./CONTENT_CHECKLIST.md). It lists every
@@ -131,7 +131,8 @@ For more screenshots, list them in the project's `gallery` (`src`, `alt`, option
 `device: "phone"` for phone shots). They appear in an "A closer look" section near the end of the case study:
 desktop shots (1600×1000) in browser frames, the first one full width when there's an odd number, and phone shots
 (780×1688, a 390×844 screen at 2×) side by side in phone frames on the project's cover colours. Without a
-`gallery` the section is hidden. Apparel 60 has a cover and a gallery taken from the live store.
+`gallery` the section is hidden. Apparel 60 has a cover and a gallery taken from the live store, and WissensTecknik
+one from its live demo.
 Finished images such as marketing visuals or social posts use `device: "poster"` with their `width` and `height`:
 they're shown as they are, wide ones full width and taller ones side by side. A product film goes in `video` (`src`
 under `public/videos/`, a `poster` still, `title`, `duration`, `width`, `height`). It sits at the top of the section

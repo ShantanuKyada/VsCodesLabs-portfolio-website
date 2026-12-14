@@ -104,7 +104,7 @@ partners:
     technologies: []
     career:
       - { kind: "founder", title: "Co-founder", organization: "VSCodesLabs", start: "2025",
-          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot"],
+          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot", "wissenstecknik"],
           photos: [
             { src: "/images/team/vedant-terrace.jpg", alt: "Vedant Chauhan laughing with his arms folded at a table on a terrace lit with string lights" },
             { src: "/images/team/vedant-celebration.jpg", alt: "Vedant Chauhan smiling in sunglasses and a printed shirt at a colourful outdoor celebration" } ] }
@@ -132,7 +132,8 @@ The site must:
 
 - Explain what the studio sells: e-commerce, SaaS products, custom business software, AI chatbots, websites
   and long-term maintenance.
-- Prove it with four real case studies: **Apparel 60**, **AMS** (the studio's own appointment platform), **Diamond Polymer**, **MV Bot**.
+- Prove it with four real case studies: **Apparel 60**, **AMS** (the studio's own appointment platform), **Diamond Polymer**,
+  **MV Bot**, plus one design showcase, the **WissensTecknik** website concept.
 - Mention that the studio has also delivered and maintained many other live projects using a wide range of tools.
 - Turn visitors into enquiries through **full Hire pages** (one for the studio and one per partner), a contact
   form, email links and a floating WhatsApp button.
@@ -811,6 +812,31 @@ category "SaaS platform" · cover `calendar`, `#6d28d9 → #a78bfa` · featured
   information and hands the conversation to a person when it needs one."
 - Features: Natural conversations · Always available · Human handoff.
 - Results: "Instant answers to routine questions"
+
+**5. WissensTecknik** — slug `wissenstecknik` · category "Website concept" · cover `dashboard`, `#3d5bff → #2ee6a6` ·
+**not** featured (the home page's Work section is for products running for real businesses) · team: Vedant only ·
+live demo `https://wissenstecknik.vercel.app` · year 2026
+- A front-end concept for an ed-tech careers brand (source: `vedant-chauhan/Demo_WissensTecknik`). Every person,
+  story, partner company and figure on it is illustrative, so none of them appear in the case study.
+- Tagline: "A careers site for a tech-training brand, with something to play with on every page."
+- Summary: "A front-end concept for an ed-tech careers brand: six pages, a page for every program and lead capture
+  throughout, built to show the interaction design and motion we can ship. Its people and figures are illustrative."
+- Industry: Education & career training (concept) · Role: Design, motion & front-end development · Services: web
+- Stack: React · TypeScript · Vite · Tailwind CSS · GSAP · Lenis · Framer Motion · Matter.js · WebGL
+- Challenge: a training brand's site has two jobs, earning trust quickly and turning curiosity into a callback
+  request; show a site that does both with a character of its own rather than another grid of course cards.
+- Solution: an editorial system (paper and ink bands, giant display face, one italic serif word per headline, mono
+  labels), a motion library on GSAP, Lenis, Framer Motion, Matter.js and a WebGL shader, something to touch on each
+  of the six pages, a shareable page per program, one short lead form for every request, and a still state for
+  every effect under reduced motion.
+- Features: A hero you can touch · Programs, browsed three ways · A page for every program · One short lead form ·
+  Physics and play · Ready to share.
+- Results: "Live as a public demo at wissenstecknik.vercel.app" · "Checked on phones at 360 and 412 px and on
+  desktops from 1024 to 1920 px, with a still state for every effect under reduced motion" · "Ready for a real CRM:
+  every form sends its lead through one function"
+- Media: cover = the home hero ("Learn." over the liquid field); gallery = five desktop shots (Why us, the programs
+  grid, a program page, the home journey, the Stories chart) and three phone shots (programs, a program page, the
+  Contact page's SAY HELLO letters).
 
 ### Process
 

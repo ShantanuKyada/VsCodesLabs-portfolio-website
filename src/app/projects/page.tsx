@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies: Apparel 60 e-commerce, an appointment SaaS platform, Diamond Polymer factory management and the MV Bot chatbot.",
+    "Case studies: Apparel 60 e-commerce, the AMS appointment platform, Diamond Polymer factory management, the MV Bot chatbot and the WissensTecknik website concept.",
 };
 
 export default function ProjectsPage() {
