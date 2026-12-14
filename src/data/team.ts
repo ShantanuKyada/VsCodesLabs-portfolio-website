@@ -45,7 +45,7 @@ export const team: TeamMember[] = [
         title: "Product Manager",
         organization: "GNWebSoft Pvt. Ltd.",
         start: "2026",
-        projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "wissenstecknik"],
         // Shown as polaroids beside this role. Add a `caption` (e.g. "Weekend ride") if you like.
         photos: [
           {

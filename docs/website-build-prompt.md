@@ -73,7 +73,7 @@ partners:
     # point: true = a single date (e.g. a graduation year). projects: case-study slugs worked on in that role.
     career:
       - { kind: "work", title: "Product Manager", organization: "GNWebSoft Pvt. Ltd.", start: "2026",
-          projects: ["apparel-60", "diamond-polymer", "appointment-saas"],
+          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "wissenstecknik"],
           # photos from this period, shown as polaroids beside the entry (files supplied separately, 4:5, no EXIF)
           photos: [
             { src: "/images/team/shantanu-2026-01.jpg", alt: "Shantanu Kyada standing on a beach with his arms folded" },
@@ -814,7 +814,7 @@ category "SaaS platform" · cover `calendar`, `#6d28d9 → #a78bfa` · featured
 - Results: "Instant answers to routine questions"
 
 **5. WissensTecknik** — slug `wissenstecknik` · category "Website concept" · cover `dashboard`, `#3d5bff → #2ee6a6` ·
-**not** featured (the home page's Work section is for products running for real businesses) · team: Vedant only ·
+**not** featured (the home page's Work section is for products running for real businesses) · team: both partners ·
 live demo `https://wissenstecknik.vercel.app` · year 2026
 - A front-end concept for an ed-tech careers brand (source: `vedant-chauhan/Demo_WissensTecknik`). Every person,
   story, partner company and figure on it is illustrative, so none of them appear in the case study.

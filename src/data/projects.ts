@@ -296,7 +296,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Design, motion & front-end development",
     services: ["web"],
-    team: ["vedant-chauhan"],
+    team: ["shantanu-kyada", "vedant-chauhan"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Lenis", "Framer Motion", "Matter.js", "WebGL"],
     challenge:
       "A training brand's website has two jobs: earn a visitor's trust quickly, and turn their curiosity into a callback request. We wanted to show a site that does both with a character of its own, rather than another grid of course cards.",
