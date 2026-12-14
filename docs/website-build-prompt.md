@@ -71,16 +71,17 @@ partners:
     # Career history: plotted as a chart + timeline. Dates "YYYY" or "YYYY-MM"; no end = ongoing.
     # kind: education | work | freelance | founder | milestone | certification
     # point: true = a single date (e.g. a graduation year). projects: case-study slugs worked on in that role.
+    # Studio projects sit under the Co-founder · VSCodesLabs entry for both partners, never under their jobs.
     career:
+      - { kind: "founder", title: "Co-founder", organization: "VSCodesLabs", start: "2025",
+          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot", "wissenstecknik"] }
       - { kind: "work", title: "Product Manager", organization: "GNWebSoft Pvt. Ltd.", start: "2026",
-          projects: ["apparel-60", "diamond-polymer", "appointment-saas", "wissenstecknik"],
           # photos from this period, shown as polaroids beside the entry (files supplied separately, 4:5, no EXIF)
           photos: [
             { src: "/images/team/shantanu-2026-01.jpg", alt: "Shantanu Kyada standing on a beach with his arms folded" },
             { src: "/images/team/shantanu-2026-09.jpg", alt: "Shantanu Kyada sitting on a motorcycle beside a lake, with green hills behind" } ] }
       - { kind: "education", title: "Graduated with a B.Tech", start: "2025", point: true }  # add university/branch if wanted
-      - { kind: "work", title: "Associate Product Manager", organization: "GNWebSoft Pvt. Ltd.", start: "2024", end: "2026",
-          projects: ["mv-bot"] }
+      - { kind: "work", title: "Associate Product Manager", organization: "GNWebSoft Pvt. Ltd.", start: "2024", end: "2026" }
     languages: []     # e.g. ["English", "Hindi", "Gujarati"]
     quote: ""         # one line on how you work with clients
     email: ""         # empty = studio email

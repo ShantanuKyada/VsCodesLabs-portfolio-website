@@ -52,7 +52,8 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
     so the graduation entry names where you studied
   - [x] Vedant's real timeline: Data Analyst at Inkey IT Solutions (Jan 2025 – present), B.Tech (2025), and
     Co-founder · VSCodesLabs (2025 – present) with every studio project
-  - [ ] ⚪ Shantanu's Co-founder · VSCodesLabs entry (and its start date), if you want it on his timeline too
+  - [x] Shantanu's Co-founder · VSCodesLabs entry (2025 – present, the year Vedant's entry gives) with every
+    studio project. Both partners' studio projects sit under VSCodesLabs, not under GNWebSoft or Inkey IT Solutions
   - [ ] ⚪ Anything else worth adding: internships, certifications (with a verification link), freelance work
   - [x] Shantanu's timeline photos (beside his current role)
   - [x] Vedant's timeline photos (beside his Co-founder entry: the terrace and the outdoor celebration)
@@ -61,7 +62,7 @@ For **each** partner → `src/data/team.ts`, photos in `public/images/team/`:
   Vedant's in January 2025, so check what's accurate for each of you before setting it
 - [ ] 🟡 **LinkedIn and GitHub URLs**, plus a direct email if you want one
 - [ ] 🟡 **City**, and the **languages** you speak with clients (e.g. English, Hindi, Gujarati)
-- [x] **Which projects each of you worked on**: both of you on all four, matching your career history.
+- [x] **Which projects each of you worked on**: both of you on all five, matching your career history.
   → `team` in `src/data/projects.ts`
 - [ ] ⚪ **A personal quote**: one line on how you work with clients
 - [ ] ⚪ **The studio story** for the About page: how you met, when you started, why clients pick you
