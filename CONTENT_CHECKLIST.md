@@ -90,6 +90,7 @@ Project-specific questions:
 | **AMS** (slug `appointment-saas`) | Named, written up from the December 2026 sales kit, with its film and visuals. Still missing: the tech stack; a public link once it has its own domain and paid hosting (the current demo isn't ready to link); how many salons use it, once pilots start |
 | **Diamond Polymer** | 🔴 Permission to name the client; is it web, desktop or mobile; modules beyond inventory → production → shipments (billing? GST invoices? reports?) |
 | **MV Bot** | 🔴 **What it does and for whom**; where it runs (website, WhatsApp, Telegram…); what AI/model it uses; what "MV" stands for; demo link if possible |
+| **WissensTecknik** (website concept) | Written up from its repo (`vedant-chauhan/Demo_WissensTecknik`) and live demo, with screenshots; not featured on the home page. Confirm: Vedant is the only partner on it (his are the only commits); and if it becomes a real client site, the client's name, live domain and real results, then it can be featured |
 
 - [ ] 🟡 **Other projects.** You mentioned many other live projects with various tools. List them
   (name · type · one line · link if public) and they'll appear under "Beyond the case studies".

@@ -109,7 +109,7 @@ export const team: TeamMember[] = [
         organization: "VSCodesLabs",
         start: "2025",
         // Every studio project so far.
-        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot"],
+        projects: ["apparel-60", "diamond-polymer", "appointment-saas", "mv-bot", "wissenstecknik"],
         // Shown as polaroids beside this role. Add a `caption` (e.g. "Weekend ride") if you like.
         photos: [
           {

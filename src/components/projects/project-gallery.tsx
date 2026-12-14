@@ -23,6 +23,9 @@ export function ProjectGallery({ project }: { project: Project }) {
   const tallPosters = posters.filter((shot) => aspect(shot) < 1.2);
   const phones = shots.filter((shot) => shot.device === "phone");
   const host = project.liveUrl ? displayUrl(project.liveUrl) : undefined;
+  // The heading's words can't break inside themselves, so a long domain (wissenstecknik.vercel.app) would run off a
+  // 360px screen: give it a break opportunity after each dot (a zero-width space, invisible when it doesn't wrap).
+  const hostInHeading = host?.replaceAll(".", ".​");
   // Space between the groups that are present.
   let groups = 0;
   const gap = () => (groups++ > 0 ? "mt-10" : undefined);
@@ -32,7 +35,7 @@ export function ProjectGallery({ project }: { project: Project }) {
       <SectionHeading
         eyebrow={video ? "Film & screens" : "Screens"}
         title="A closer look."
-        titleMuted={host ? `Straight from ${host}.` : video ? "See it in action." : undefined}
+        titleMuted={hostInHeading ? `Straight from ${hostInHeading}.` : video ? "See it in action." : undefined}
       />
 
       {video && (
